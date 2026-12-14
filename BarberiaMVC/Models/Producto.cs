@@ -10,6 +10,8 @@ namespace BarberiaMVC.Models
         [MaxLength(250, ErrorMessage = "El nombre no puede exceder los 250 caracteres")]
         public string Nombre { get; set; }
         public string? Imagen { get; set; }
+
+        [MaxLength(1000, ErrorMessage = "La descripción no puede exceder los 1000 caracteres")]
         public string? Descripcion { get; set; }
 
         [Required(ErrorMessage = "El monto es requerido")]
