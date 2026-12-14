@@ -18,5 +18,22 @@ namespace BarberiaMVC.Services
             _context.Productos.Add(producto);
             await _context.SaveChangesAsync();
         }
+
+        public async Task<bool> ActualizarProducto(int id, Producto producto)
+        {
+            var productoExistente = await _context.Productos.FindAsync(id);
+            if (productoExistente is null)
+                return false;
+
+            producto.Id = id;
+
+            // SI NO LLEGO UNA IMAGEN NUEVA CONSERVAMOS LA ANTERIOR, PORQUE SETVALUES TAMBIEN COPIA LOS NULL
+            producto.Imagen ??= productoExistente.Imagen;
+
+            _context.Entry(productoExistente).CurrentValues.SetValues(producto);
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
     }
 }
