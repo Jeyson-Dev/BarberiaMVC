@@ -19,13 +19,11 @@ namespace BarberiaMVC.Services
             await _context.SaveChangesAsync();
         }
 
-        public async Task<bool> ActualizarProducto(int id, Producto producto)
+        public async Task<bool> ActualizarProducto(Producto producto)
         {
-            var productoExistente = await _context.Productos.FindAsync(id);
+            var productoExistente = await _context.Productos.FindAsync(producto.Id);
             if (productoExistente is null)
                 return false;
-
-            producto.Id = id;
 
             // SI NO LLEGO UNA IMAGEN NUEVA CONSERVAMOS LA ANTERIOR, PORQUE SETVALUES TAMBIEN COPIA LOS NULL
             producto.Imagen ??= productoExistente.Imagen;
