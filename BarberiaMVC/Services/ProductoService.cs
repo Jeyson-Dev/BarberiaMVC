@@ -46,5 +46,11 @@ namespace BarberiaMVC.Services
             await _context.SaveChangesAsync();
             return true;
         }
+
+        // TRAE TODOS LOS PRODUCTOS. SI NO HAY NINGUNO DEVUELVE UNA LISTA VACIA
+        public async Task<List<Producto>> ListarProductos()
+        {
+            return await _context.Productos.ToListAsync();
+        }
     }
 }
