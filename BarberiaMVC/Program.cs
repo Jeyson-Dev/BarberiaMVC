@@ -1,3 +1,6 @@
+using BarberiaMVC.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace BarberiaMVC
 {
     public class Program
@@ -5,6 +8,10 @@ namespace BarberiaMVC
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            // CONFIGURACION DE LA CADENA DE CONEXION
+            builder.Services.AddDbContext<BarberiaContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
