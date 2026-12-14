@@ -34,5 +34,28 @@ namespace BarberiaMVC.Controllers
             await _servicioService.AgregarServicio(servicio);
             return RedirectToAction(nameof(Index));
         }
+
+        public async Task<IActionResult> Editar(int id)
+        {
+            var servicio = await _servicioService.ObtenerServicioId(id);
+            if (servicio == null)
+                return NotFound();
+
+            return View(servicio);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Editar(Servicio servicio)
+        {
+            if (!ModelState.IsValid)
+                return View(servicio);
+
+            var editado = await _servicioService.ActualizarServicio(servicio);
+            if(!editado)
+                return NotFound();
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
