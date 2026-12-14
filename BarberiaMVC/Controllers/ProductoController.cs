@@ -18,5 +18,21 @@ namespace BarberiaMVC.Controllers
             var productos = await _productoService.ListarProductos();
             return View(productos);
         }
+
+        public IActionResult Crear()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Crear(Producto producto)
+        {
+            if (!ModelState.IsValid)
+                return View(producto);
+
+            await _productoService.AgregarProducto(producto);
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
