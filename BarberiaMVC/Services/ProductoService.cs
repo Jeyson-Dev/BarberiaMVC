@@ -52,5 +52,11 @@ namespace BarberiaMVC.Services
         {
             return await _context.Productos.ToListAsync();
         }
+
+        // TRAE UN SOLO PRODUCTO, O NULL SI NO EXISTE. SIRVE PARA LLENAR EL FORMULARIO DE EDITAR
+        public async Task<Producto?> ObtenerProductoId(int id)
+        {
+            return await _context.Productos.FindAsync(id);
+        }
     }
 }
