@@ -41,5 +41,11 @@ namespace BarberiaMVC.Services
             await _context.SaveChangesAsync();
             return true;
         }
+
+        // SI NO HAY SERVICIOS DEVUELVE UNA LISTA VACIA: ESO NO ES UN ERROR, LA VISTA DECIDE QUE MOSTRAR
+        public async Task<List<Servicio>> ListarServicios()
+        {
+            return await _context.Servicios.ToListAsync();
+        }
     }
 }
