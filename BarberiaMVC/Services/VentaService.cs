@@ -1,0 +1,43 @@
+﻿using BarberiaMVC.Data;
+using BarberiaMVC.Models;
+
+namespace BarberiaMVC.Services
+{
+    public class VentaService
+    {
+        private readonly BarberiaContext _context;
+
+        public VentaService(BarberiaContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<bool> RegistrarVentaServicio(int servicioId, decimal? montoCobrado)
+        {
+            // NO SE PERMITE COBRAR UN MONTO NEGATIVO. EL 0 SI, POR SI SE REGALA
+            if (montoCobrado < 0)
+                return false;
+
+            var servicioExistente = await _context.Servicios.FindAsync(servicioId);
+            if (servicioExistente is null)
+                return false;
+
+            // ??= SIGNIFICA: SI ES NULL, USA ESTE VALOR. ASI SE COBRA EL PRECIO NORMAL
+            montoCobrado ??= servicioExistente.Monto;
+
+            // COMO SI EXISTE, CREAMOS LA NUEVA VENTA
+            var nuevaVenta = new Venta
+            {
+                Nombre = servicioExistente.Nombre,
+                Fecha = DateTime.Now,
+                MontoOriginal = servicioExistente.Monto,
+                MontoCobrado = montoCobrado.Value
+            };
+
+            _context.Ventas.Add(nuevaVenta);
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+    }
+}
