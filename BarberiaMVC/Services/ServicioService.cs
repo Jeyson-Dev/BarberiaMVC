@@ -47,5 +47,11 @@ namespace BarberiaMVC.Services
         {
             return await _context.Servicios.ToListAsync();
         }
+
+        // EL ? INDICA QUE PUEDE DEVOLVER NULL SI EL SERVICIO NO EXISTE. EL CONTROLLER DEBE REVISARLO
+        public async Task<Servicio?> ObtenerServicioId(int id)
+        {
+            return await _context.Servicios.FindAsync(id);
+        }
     }
 }
