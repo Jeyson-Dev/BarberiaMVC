@@ -31,7 +31,8 @@ namespace BarberiaMVC.Services
                 Nombre = servicioExistente.Nombre,
                 Fecha = DateTime.Now,
                 MontoOriginal = servicioExistente.Monto,
-                MontoCobrado = montoCobrado.Value
+                MontoCobrado = montoCobrado.Value,
+                EsServicio = true
             };
 
             _context.Ventas.Add(nuevaVenta);
