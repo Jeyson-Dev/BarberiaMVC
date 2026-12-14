@@ -14,6 +14,8 @@ namespace BarberiaMVC.Models
         [Required(ErrorMessage = "El monto es requerido")]
         [Range(1, 99999, ErrorMessage = "El monto debe ser un valor positivo")]
         public decimal Monto { get; set; }
+
+        [MaxLength(1000, ErrorMessage = "La descripción no puede exceder los 1000 caracteres")]
         public string? Descripcion { get; set; }
     }
 }
