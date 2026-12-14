@@ -1,4 +1,5 @@
 using BarberiaMVC.Data;
+using BarberiaMVC.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace BarberiaMVC
@@ -12,6 +13,12 @@ namespace BarberiaMVC
             // CONFIGURACION DE LA CADENA DE CONEXION
             builder.Services.AddDbContext<BarberiaContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            // REGISTRO DE LOS SERVICIOS: ASI LOS CONTROLLERS PUEDEN RECIBIRLOS EN SU CONSTRUCTOR
+            // ADDSCOPED CREA UNO NUEVO POR CADA PETICION, IGUAL QUE EL CONTEXTO
+            builder.Services.AddScoped<ProductoService>();
+            builder.Services.AddScoped<ServicioService>();
+            builder.Services.AddScoped<VentaService>();
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
