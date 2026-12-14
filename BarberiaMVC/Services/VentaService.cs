@@ -39,5 +39,33 @@ namespace BarberiaMVC.Services
 
             return true;
         }
+
+        public async Task<bool> RegistrarVentaProducto(int productoId, decimal? montoCobrado)
+        {
+            // NO SE PERMITE COBRAR UN MONTO NEGATIVO. EL 0 SI, POR SI SE REGALA
+            if (montoCobrado < 0)
+                return false;
+
+            var productoExistente = await _context.Productos.FindAsync(productoId);
+            if (productoExistente is null)
+                return false;
+
+            // ??= SIGNIFICA: SI ES NULL, USA ESTE VALOR. ASI SE COBRA EL PRECIO NORMAL
+            montoCobrado ??= productoExistente.Monto;
+
+            // COMO SI EXISTE, CREAMOS LA NUEVA VENTA
+            var nuevaVenta = new Venta
+            {   
+                Nombre = productoExistente.Nombre,
+                Fecha = DateTime.Now,
+                MontoOriginal = productoExistente.Monto,
+                MontoCobrado = montoCobrado.Value
+            };
+
+            _context.Ventas.Add(nuevaVenta);
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
     }
 }
