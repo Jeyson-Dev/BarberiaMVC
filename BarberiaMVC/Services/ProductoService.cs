@@ -35,5 +35,16 @@ namespace BarberiaMVC.Services
 
             return true;
         }
+
+        public async Task<bool> EliminarProducto(int id)
+        {
+            var producto = await _context.Productos.FindAsync(id);
+            if (producto is null)
+                return false;
+
+            _context.Productos.Remove(producto);
+            await _context.SaveChangesAsync();
+            return true;
+        }
     }
 }
