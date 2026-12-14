@@ -18,5 +18,17 @@ namespace BarberiaMVC.Services
             _context.Servicios.Add(servicio);
             await _context.SaveChangesAsync();
         }
+
+        public async Task<bool> ActualizarServicio(Servicio servicio)
+        {
+            var servicioExistente = await _context.Servicios.FindAsync(servicio.Id);
+            if (servicioExistente is null)
+                return false;
+
+            _context.Entry(servicioExistente).CurrentValues.SetValues(servicio);
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
     }
 }
