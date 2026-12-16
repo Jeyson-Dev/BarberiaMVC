@@ -7,7 +7,8 @@
     <div class="col-lg-10">
         <h1 class="h2 fw-bold mb-4">Editar producto</h1>
 
-        <form asp-action="Editar" method="post">
+        @* NUEVO: enctype="multipart/form-data" ES OBLIGATORIO PARA ENVIAR ARCHIVOS. SIN ESO LA FOTO LLEGA VACIA *@
+        <form asp-action="Editar" method="post" enctype="multipart/form-data">
             <partial name="_Campos" model="Model" />
 
             <div class="d-flex flex-wrap gap-3">

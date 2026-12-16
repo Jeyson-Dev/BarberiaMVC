@@ -4,8 +4,17 @@
 <div class="row g-4">
     <div class="col-md-4">
         <p class="fs-4 fw-bold mb-2">Foto <span class="fw-normal text-muted">(opcional)</span></p>
-        <div class="foto foto-grande mb-3">Sin foto</div>
-        <button type="button" class="btn btn-outline-primary btn-lg">Elegir foto</button>
+        @if (string.IsNullOrEmpty(Model?.Imagen))
+        {
+            <div class="foto foto-grande mb-3">Sin foto</div>
+        }
+        else
+        {
+            <img src="~/img/productos/@Model.Imagen" class="foto foto-grande mb-3" alt="Foto de @Model.Nombre" />
+        }
+        @* NUEVO: name="foto" TIENE QUE SER IGUAL AL PARAMETRO IFormFile? foto DEL CONTROLLER *@
+        <input type="file" name="foto" class="form-control form-control-lg" accept=".jpg,.jpeg,.png,.webp" aria-label="Elegir foto" />
+        @Html.ValidationMessage("foto", new { @class = "text-danger fs-5" })
     </div>
     <div class="col-md-8">
         <div class="mb-4">
