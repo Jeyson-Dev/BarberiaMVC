@@ -1,0 +1,82 @@
+@model BarberiaMVC.ViewModels.ResumenPeriodo
+@{
+    ViewData["Title"] = "Resumen";
+
+    const string formatoUrl = "yyyy-MM-dd";
+    var hoy = DateTime.Today;
+
+    // EN C# EL DOMINGO ES 0. CON +6 Y % 7 EL LUNES PASA A SER 0 Y EL DOMINGO 6
+    var inicioSemana = hoy.AddDays(-(((int)hoy.DayOfWeek + 6) % 7));
+    var inicioMes = new DateTime(hoy.Year, hoy.Month, 1);
+
+    var periodos = new[]
+    {
+        (Nombre: "Hoy", Inicio: hoy),
+        (Nombre: "Esta semana", Inicio: inicioSemana),
+        (Nombre: "Este mes", Inicio: inicioMes)
+    };
+}
+
+<h1 class="h3 mb-4">Resumen</h1>
+
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    @foreach (var periodo in periodos)
+    {
+        <a class="btn btn-outline-primary"
+           asp-action="Index"
+           asp-route-inicio="@periodo.Inicio.ToString(formatoUrl)"
+           asp-route-fin="@hoy.ToString(formatoUrl)">@periodo.Nombre</a>
+    }
+</div>
+
+<form method="get" asp-action="Index" class="row g-3 align-items-end mb-4">
+    <div class="col-sm-auto">
+        <label for="inicio" class="form-label">Desde</label>
+        <input type="date" id="inicio" name="inicio" class="form-control" required
+               value="@Model.Inicio.ToString(formatoUrl)" />
+    </div>
+    <div class="col-sm-auto">
+        <label for="fin" class="form-label">Hasta</label>
+        <input type="date" id="fin" name="fin" class="form-control" required
+               value="@Model.Fin.ToString(formatoUrl)" />
+    </div>
+    <div class="col-sm-auto">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
+</form>
+
+<p class="text-muted">
+    Del @Model.Inicio.ToString("dd/MM/yyyy") al @Model.Fin.ToString("dd/MM/yyyy")
+</p>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6 text-muted">Ingresos</h2>
+                <p class="fs-3 mb-0">$@Model.Ingresos.ToString("N2")</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6 text-muted">Gastos</h2>
+                <p class="fs-3 mb-0">$@Model.Gastos.ToString("N2")</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6 text-muted">Ganancia</h2>
+                <p class="fs-3 mb-0 @(Model.Ganancia < 0 ? "text-danger" : "text-success")">$@Model.Ganancia.ToString("N2")</p>
+            </div>
+        </div>
+    </div>
+</div>
