@@ -1,6 +1,7 @@
 using BarberiaMVC.Data;
 using BarberiaMVC.Services;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace BarberiaMVC
 {
@@ -8,6 +9,9 @@ namespace BarberiaMVC
     {
         public static void Main(string[] args)
         {
+            // FECHAS Y NUMEROS SIEMPRE COMO EN REPUBLICA DOMINICANA, AUNQUE WINDOWS ESTE EN OTRO IDIOMA
+            CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("es-DO");
+
             var builder = WebApplication.CreateBuilder(args);
 
             // CONFIGURACION DE LA CADENA DE CONEXION
