@@ -108,13 +108,13 @@
                             : diferencia < 0 ? $", descuento de {Math.Abs(diferencia).EnPesos()}"
                             : "";
                         <tr>
-                            <td class="text-break">@venta.Nombre<small class="d-block text-muted">@venta.Fecha.ToString("HH:mm")@detalle</small></td>
+                            <td class="text-break">@venta.Nombre<small class="d-block text-muted">@venta.Fecha.ToString("h:mm tt")@detalle</small></td>
                             <td class="text-end fw-bold text-nowrap">@venta.MontoCobrado.EnPesos()</td>
                             <td class="text-end">
                                 @* NUEVO: asp-route-ventaId PORQUE EL PARAMETRO DEL CONTROLLER SE LLAMA ventaId *@
                                 <form asp-action="Eliminar" asp-route-ventaId="@venta.Id" method="post"
                                       onsubmit="return confirm('¿Quitar esta venta?')">
-                                    <button type="submit" class="btn btn-link quitar" aria-label="Quitar @venta.Nombre de las @venta.Fecha.ToString("HH:mm")">Quitar</button>
+                                    <button type="submit" class="btn btn-link quitar" aria-label="Quitar @venta.Nombre de las @venta.Fecha.ToString("h:mm tt")">Quitar</button>
                                 </form>
                             </td>
                         </tr>
