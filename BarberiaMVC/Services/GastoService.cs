@@ -19,5 +19,16 @@ namespace BarberiaMVC.Services
             await _context.SaveChangesAsync();
         }
 
+        public async Task<bool> EliminarGasto(int id)
+        {
+            var gasto = await _context.Gastos.FindAsync(id);
+            if (gasto is null)
+                return false;
+
+            _context.Gastos.Remove(gasto);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
     }
 }
