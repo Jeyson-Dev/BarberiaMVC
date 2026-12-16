@@ -28,6 +28,7 @@ namespace BarberiaMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Crear(Producto producto)
         {
+            await ValidarReglas(producto);
             if (!ModelState.IsValid)
                 return View(producto);
 
@@ -48,6 +49,7 @@ namespace BarberiaMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Editar(Producto producto)
         {
+            await ValidarReglas(producto);
             if (!ModelState.IsValid)
                 return View(producto);
 
@@ -67,6 +69,14 @@ namespace BarberiaMVC.Controllers
                 return NotFound();
 
             return RedirectToAction(nameof(Index));
+        }
+
+        // NUEVO: REGLAS QUE NO SE PUEDEN ESCRIBIR COMO [Required] EN EL MODELO.
+        // AddModelError HACE QUE ModelState DEJE DE SER VALIDO Y QUE EL MENSAJE SALGA EN LA VISTA
+        private async Task ValidarReglas(Producto producto)
+        {
+            if (producto.EnPantallaPrincipal && !await _productoService.HayEspacioEnPantallaPrincipal(producto.Id))
+                ModelState.AddModelError(nameof(Producto.EnPantallaPrincipal), "Ya hay 3 productos en Vender. Quita uno primero.");
         }
     }
 }
