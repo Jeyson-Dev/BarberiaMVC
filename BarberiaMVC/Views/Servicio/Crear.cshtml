@@ -17,3 +17,9 @@
         </form>
     </div>
 </div>
+
+@* NUEVO: REVISA LOS CAMPOS EN EL NAVEGADOR Y MUESTRA LOS ERRORES SIN ENVIAR EL FORMULARIO.
+   EL CONTROLLER LOS REVISA OTRA VEZ CON ModelState, PORQUE LO DEL NAVEGADOR SE PUEDE SALTAR *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
