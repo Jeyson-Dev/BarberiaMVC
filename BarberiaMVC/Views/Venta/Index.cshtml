@@ -9,6 +9,7 @@
 <div class="row g-4 g-xl-5">
     <section class="col-lg-8">
         <h1 class="titulo">Servicios</h1>
+        <p class="ayuda">Toca el servicio que hiciste. Se anota solo.</p>
         @if (Model.Servicios.Count == 0)
         {
             <p class="text-muted fs-4">Todavía no hay servicios. Agrega el primero en <a asp-controller="Servicio" asp-action="Index">Precios</a>.</p>
@@ -36,6 +37,7 @@
         </div>
 
         <h2 class="titulo">Productos</h2>
+        <p class="ayuda">Toca el producto que vendiste.</p>
         @if (Model.Productos.Count == 0 && Model.OtrosProductos.Count == 0)
         {
             <p class="text-muted fs-4">Todavía no hay productos. Agrega el primero en <a asp-controller="Producto" asp-action="Index">Precios</a>.</p>
@@ -83,6 +85,7 @@
         </div>
 
         <h2 class="titulo">Ventas de hoy</h2>
+        <p class="ayuda">¿Te equivocaste? Toca el botón rojo.</p>
         @if (Model.Ventas.Count == 0)
         {
             <p class="text-muted fs-4">Todavía no hay ventas hoy.</p>
@@ -142,6 +145,7 @@
                 <p>Precio normal: <span id="ventanaPrecio"></span></p>
                 <input type="hidden" id="ventanaId" />
                 <label for="montoCobrado" class="form-label fw-bold">¿Cuánto te pagaron?</label>
+                <p class="ayuda mb-2">Escribe solo números. Ejemplo: 500</p>
                 <div class="input-group input-group-lg">
                     <span class="input-group-text">RD$</span>
                     <input type="number" id="montoCobrado" name="montoCobrado" class="form-control"

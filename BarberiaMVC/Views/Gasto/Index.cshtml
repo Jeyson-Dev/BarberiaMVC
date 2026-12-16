@@ -10,6 +10,7 @@
 <div class="row g-4 g-xl-5">
     <section class="col-lg-5">
         <h1 class="titulo">Anotar un gasto</h1>
+        <p class="ayuda">Llena los espacios y toca «Guardar gasto».</p>
 
         @* NUEVO: LOS CAMPOS ESTAN EN Gasto/_Campos.cshtml. EL MODELO DE ESTA PAGINA ES ResumenGastosViewModel,
            QUE NO TIENE Nombre NI Monto, POR ESO SE LE PASA UN Gasto NUEVO CON LA FECHA DE HOY *@
@@ -29,6 +30,7 @@
         </div>
 
         <h2 class="titulo">Este mes</h2>
+        <p class="ayuda">¿Te equivocaste? Toca el botón rojo.</p>
         @if (Model.ListaGastosMes.Count == 0)
         {
             <p class="text-muted fs-4">Todavía no hay gastos este mes.</p>

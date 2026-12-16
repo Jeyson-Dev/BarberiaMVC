@@ -193,6 +193,13 @@
   --bs-btn-font-size: 1.1rem;
 }
 
+/* FRASE CORTA QUE DICE QUE HACER EN CADA PARTE */
+.ayuda {
+  margin: -10px 0 16px;
+  color: #4d5970;
+  font-size: 1.25rem;
+}
+
 .montos-ocultos .privado {
   filter: blur(14px);
   user-select: none;
