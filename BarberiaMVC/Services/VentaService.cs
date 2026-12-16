@@ -1,5 +1,6 @@
 ﻿using BarberiaMVC.Data;
 using BarberiaMVC.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace BarberiaMVC.Services
 {
@@ -68,6 +69,16 @@ namespace BarberiaMVC.Services
             await _context.SaveChangesAsync();
 
             return true;
+        }
+
+        public async Task<List<Venta>> ListarVentasHoy()
+        {
+            var fechaInicio = DateTime.Today;
+            var fechaFin = DateTime.Today.AddDays(1);
+
+            return await _context.Ventas
+                .Where(v => v.Fecha >= fechaInicio && v.Fecha < fechaFin)
+                .ToListAsync();
         }
     }
 }
