@@ -80,5 +80,14 @@ namespace BarberiaMVC.Services
                 .Where(v => v.Fecha >= fechaInicio && v.Fecha < fechaFin)
                 .ToListAsync();
         }
+
+        public async Task<decimal> ObtenerTotalVentasHoy()
+        {
+            var fechaInicio = DateTime.Today;
+            var fechaFin = DateTime.Today.AddDays(1);
+            return await _context.Ventas
+                .Where(v => v.Fecha >= fechaInicio && v.Fecha < fechaFin)
+                .SumAsync(v => v.MontoCobrado);
+        }
     }
 }
