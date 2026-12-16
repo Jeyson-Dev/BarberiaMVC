@@ -43,5 +43,17 @@ namespace BarberiaMVC.Services
                 .ToListAsync();
         }
 
+        // CALCULA EL TOTAL DE GASTOS DEL MES
+        public async Task<decimal> CalcularTotalGastosMes()
+        {
+            var hoy = DateTime.Today;
+            var fechaInicio = new DateTime(hoy.Year, hoy.Month, 1);
+            var fechaFin = fechaInicio.AddMonths(1);
+
+            return await _context.Gastos
+                .Where(g => g.Fecha >= fechaInicio && g.Fecha < fechaFin)
+                .SumAsync(g => g.Monto);
+        }
+
     }
 }
