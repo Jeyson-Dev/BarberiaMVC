@@ -38,7 +38,9 @@ namespace BarberiaMVC.Controllers
 
             if(!ModelState.IsValid)
             {
-                TempData["Error"] = "Por favor, corrija los errores en el formulario.";
+                // JUNTA LOS MENSAJES DE TODOS LOS CAMPOS PARA DECIR QUE FALTO
+                var errores = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).Distinct();
+                TempData["Error"] = "No se guardó el gasto. " + string.Join(". ", errores);
                 return RedirectToAction("Index");
             }
 
