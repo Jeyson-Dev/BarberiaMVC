@@ -173,16 +173,24 @@
   border-bottom: 0;
 }
 
-.quitar {
-  padding: 8px 0;
-  color: var(--rojo);
+/* ROJO Y CON FONDO, PARA QUE SE VEA QUE ES UN BOTON Y QUE BORRA */
+.btn-quitar {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--rojo);
+  --bs-btn-border-color: var(--rojo);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #a3252d;
+  --bs-btn-hover-border-color: #a3252d;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #a3252d;
+  --bs-btn-active-border-color: #a3252d;
   font-weight: 600;
-  text-decoration: none;
 }
 
-.quitar:hover {
-  color: var(--rojo);
-  text-decoration: underline;
+.table .btn-quitar {
+  --bs-btn-padding-x: 16px;
+  --bs-btn-padding-y: 10px;
+  --bs-btn-font-size: 1.1rem;
 }
 
 .montos-ocultos .privado {

@@ -56,7 +56,7 @@
                                 @* NUEVO: CADA FILA TIENE SU FORMULARIO CON EL Id DE ESE GASTO *@
                                 <form asp-action="Eliminar" asp-route-id="@gasto.Id" method="post"
                                       onsubmit="return confirm('¿Quitar este gasto?')">
-                                    <button type="submit" class="btn btn-link quitar" aria-label="Quitar @gasto.Nombre">Quitar</button>
+                                    <button type="submit" class="btn btn-quitar" aria-label="Quitar @gasto.Nombre">Quitar</button>
                                 </form>
                             </td>
                         </tr>

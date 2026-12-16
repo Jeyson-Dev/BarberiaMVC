@@ -114,7 +114,7 @@
                                 @* NUEVO: asp-route-ventaId PORQUE EL PARAMETRO DEL CONTROLLER SE LLAMA ventaId *@
                                 <form asp-action="Eliminar" asp-route-ventaId="@venta.Id" method="post"
                                       onsubmit="return confirm('¿Quitar esta venta?')">
-                                    <button type="submit" class="btn btn-link quitar" aria-label="Quitar @venta.Nombre de las @venta.Fecha.ToString("h:mm tt")">Quitar</button>
+                                    <button type="submit" class="btn btn-quitar" aria-label="Quitar @venta.Nombre de las @venta.Fecha.ToString("h:mm tt")">Quitar</button>
                                 </form>
                             </td>
                         </tr>
