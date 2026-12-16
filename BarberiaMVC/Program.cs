@@ -23,7 +23,14 @@ namespace BarberiaMVC
             builder.Services.AddScoped<ResumenService>();
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            // NUEVO: PONE EN ESPAÑOL LOS MENSAJES QUE ASP.NET CREA SOLO, COMO "The value '' is invalid"
+            builder.Services.AddControllersWithViews(opciones =>
+            {
+                var mensajes = opciones.ModelBindingMessageProvider;
+                mensajes.SetValueMustNotBeNullAccessor(_ => "Este campo es requerido");
+                mensajes.SetAttemptedValueIsInvalidAccessor((_, _) => "El valor no es válido");
+                mensajes.SetValueMustBeANumberAccessor(_ => "Escribe solo números");
+            });
 
             var app = builder.Build();
 
