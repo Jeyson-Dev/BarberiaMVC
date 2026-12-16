@@ -24,7 +24,7 @@
         <div class="total mb-4">
             <div>
                 Gastos de @mesActual
-                <strong class="cifra">@Model.TotalGastosMes.EnPesos()</strong>
+                <strong class="cifra privado">@Model.TotalGastosMes.EnPesos()</strong>
             </div>
         </div>
 
@@ -51,7 +51,7 @@
                         <tr>
                             <td class="text-break">@gasto.Nombre<small class="d-block text-muted">@gasto.Descripcion</small></td>
                             <td class="text-nowrap">@gasto.Fecha.ToString("d MMM", espanol)</td>
-                            <td class="text-end fw-bold text-nowrap">@gasto.Monto.EnPesos()</td>
+                            <td class="text-end fw-bold text-nowrap privado">@gasto.Monto.EnPesos()</td>
                             <td class="text-end">
                                 @* NUEVO: CADA FILA TIENE SU FORMULARIO CON EL Id DE ESE GASTO *@
                                 <form asp-action="Eliminar" asp-route-id="@gasto.Id" method="post"

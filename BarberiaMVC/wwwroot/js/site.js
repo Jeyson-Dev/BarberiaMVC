@@ -16,3 +16,20 @@ document.addEventListener('submit', (evento) => {
 window.addEventListener('pageshow', () => {
     document.querySelectorAll('form[data-enviado]').forEach((f) => delete f.dataset.enviado);
 });
+
+// BOTON DEL OJO: TAPA LOS MONTOS Y LO RECUERDA AUNQUE SE CIERRE LA APP
+const botonOjo = document.getElementById('ocultarMontos');
+const pagina = document.documentElement;
+
+const actualizarOjo = () => {
+    const ocultos = pagina.classList.contains('montos-ocultos');
+    document.getElementById('textoOjo').textContent = ocultos ? 'Mostrar dinero' : 'Ocultar dinero';
+};
+
+botonOjo.addEventListener('click', () => {
+    const ocultos = pagina.classList.toggle('montos-ocultos');
+    localStorage.setItem('ocultarMontos', ocultos ? 'si' : 'no');
+    actualizarOjo();
+});
+
+actualizarOjo();

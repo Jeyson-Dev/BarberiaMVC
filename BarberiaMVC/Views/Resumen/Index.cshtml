@@ -54,7 +54,7 @@
         <div class="panel h-100">
             <div class="fs-5">
                 Entró
-                <strong class="cifra">@Model.Ingresos.EnPesos()</strong>
+                <strong class="cifra privado">@Model.Ingresos.EnPesos()</strong>
             </div>
         </div>
     </div>
@@ -62,7 +62,7 @@
         <div class="panel h-100">
             <div class="fs-5">
                 Salió
-                <strong class="cifra">@Model.Gastos.EnPesos()</strong>
+                <strong class="cifra privado">@Model.Gastos.EnPesos()</strong>
             </div>
         </div>
     </div>
@@ -70,14 +70,14 @@
         <div class="total h-100 @(Model.Ganancia < 0 ? "pierde" : "gana")">
             <div class="fs-5">
                 @(Model.Ganancia < 0 ? "Te falta" : "Te queda")
-                <strong class="cifra">@Math.Abs(Model.Ganancia).EnPesos()</strong>
+                <strong class="cifra privado">@Math.Abs(Model.Ganancia).EnPesos()</strong>
             </div>
         </div>
     </div>
 </div>
 
 @* NUEVO: YA SON DATOS REALES. LOS CALCULA ResumenService *@
-<p class="fs-5">De lo que entró, <b>@Model.Propinas.EnPesos()</b> fueron propina.</p>
+<p class="fs-5">De lo que entró, <b class="privado">@Model.Propinas.EnPesos()</b> fueron propina.</p>
 
 <h2 class="titulo">Lo que vendiste</h2>
 @if (Model.Vendidos.Count == 0)

@@ -77,7 +77,7 @@
         <div class="total mb-4">
             <div>
                 Hoy, @fechaHoy
-                <strong class="cifra">@Model.TotalVentas.EnPesos()</strong>
+                <strong class="cifra privado">@Model.TotalVentas.EnPesos()</strong>
                 <div class="etiqueta"><strong>@Model.CantidadServicios</strong> @(Model.CantidadServicios == 1 ? "servicio hecho" : "servicios hechos")</div>
             </div>
         </div>
@@ -108,8 +108,8 @@
                             : diferencia < 0 ? $", descuento de {Math.Abs(diferencia).EnPesos()}"
                             : "";
                         <tr>
-                            <td class="text-break">@venta.Nombre<small class="d-block text-muted">@venta.Fecha.ToString("h:mm tt")@detalle</small></td>
-                            <td class="text-end fw-bold text-nowrap">@venta.MontoCobrado.EnPesos()</td>
+                            <td class="text-break">@venta.Nombre<small class="d-block text-muted">@venta.Fecha.ToString("h:mm tt")<span class="privado">@detalle</span></small></td>
+                            <td class="text-end fw-bold text-nowrap privado">@venta.MontoCobrado.EnPesos()</td>
                             <td class="text-end">
                                 @* NUEVO: asp-route-ventaId PORQUE EL PARAMETRO DEL CONTROLLER SE LLAMA ventaId *@
                                 <form asp-action="Eliminar" asp-route-ventaId="@venta.Id" method="post"

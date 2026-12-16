@@ -63,6 +63,26 @@
   color: var(--noche);
 }
 
+.barra .ojo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, .25);
+}
+
+.ojo svg {
+  width: 28px;
+  height: 28px;
+}
+
+.tachado {
+  display: none;
+}
+
+.montos-ocultos .tachado {
+  display: inline;
+}
+
 /* LA FRANJA DEL POSTE DE BARBERIA */
 .poste {
   height: 5px;
@@ -163,6 +183,11 @@
 .quitar:hover {
   color: var(--rojo);
   text-decoration: underline;
+}
+
+.montos-ocultos .privado {
+  filter: blur(14px);
+  user-select: none;
 }
 
 /* CONFIRMA LO QUE SE ACABA DE HACER Y DESAPARECE SOLO */

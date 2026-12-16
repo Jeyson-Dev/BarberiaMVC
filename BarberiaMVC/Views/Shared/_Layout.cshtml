@@ -17,6 +17,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Mi barbería</title>
     <script type="importmap"></script>
+    @* SE EJECUTA ANTES DE PINTAR LA PAGINA, PARA QUE LOS MONTOS OCULTOS NO SE VEAN NI UN INSTANTE *@
+    <script>if (localStorage.getItem('ocultarMontos') === 'si') document.documentElement.classList.add('montos-ocultos');</script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
@@ -44,6 +46,15 @@
                                    asp-controller="@enlace.Controlador" asp-action="Index">@enlace.Texto</a>
                             </li>
                         }
+                        <li class="nav-item">
+                            @* LOS CLIENTES VEN LA PANTALLA: ESTE BOTON TAPA TOTALES, VENTAS Y GASTOS. LOS PRECIOS SE SIGUEN VIENDO *@
+                            <button type="button" id="ocultarMontos" class="nav-link ojo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /><path class="tachado" d="M4 4l16 16" />
+                                </svg>
+                                <span id="textoOjo">Ocultar dinero</span>
+                            </button>
+                        </li>
                     </ul>
                 </div>
             </div>
