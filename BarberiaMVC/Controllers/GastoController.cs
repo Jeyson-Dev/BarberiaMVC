@@ -38,6 +38,9 @@ namespace BarberiaMVC.Controllers
                 return RedirectToAction("Index");
             }
 
+            // EL Id LO PONE LA BASE DE DATOS. SI LLEGA UNO EN EL FORMULARIO, SE IGNORA
+            gasto.Id = 0;
+
             await _gastoService.AgregarGasto(gasto);
             return RedirectToAction("Index");
         }
