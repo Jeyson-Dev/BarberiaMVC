@@ -21,6 +21,7 @@ namespace BarberiaMVC
             builder.Services.AddScoped<VentaService>();
             builder.Services.AddScoped<GastoService>();
             builder.Services.AddScoped<ResumenService>();
+            builder.Services.AddScoped<FotoService>();
 
             // Add services to the container.
             // NUEVO: PONE EN ESPAÑOL LOS MENSAJES QUE ASP.NET CREA SOLO, COMO "The value '' is invalid"
@@ -43,6 +44,11 @@ namespace BarberiaMVC
             }
 
             app.UseHttpsRedirection();
+
+            // NUEVO: MapStaticAssets SOLO CONOCE LOS ARCHIVOS QUE EXISTIAN AL COMPILAR.
+            // ESTO PERMITE VER TAMBIEN LAS FOTOS QUE SE SUBEN CON LA APP ABIERTA
+            app.UseStaticFiles();
+
             app.UseRouting();
 
             app.UseAuthorization();
