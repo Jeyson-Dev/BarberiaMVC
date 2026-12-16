@@ -70,3 +70,8 @@
   background: #fff;
   color: var(--azul);
 }
+
+/* LO MAS USADO DE LA APP: GRANDE PARA TOCARLO SIN APUNTAR */
+.boton-servicio {
+  min-height: 240px;
+}

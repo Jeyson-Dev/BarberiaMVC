@@ -1,0 +1,100 @@
+@using System.Globalization
+@model ResumenVentasViewModel
+@{
+    ViewData["Title"] = "Vender";
+
+    var fechaHoy = DateTime.Today.ToString("dddd d 'de' MMMM", CultureInfo.GetCultureInfo("es"));
+}
+
+<div class="row g-4">
+    <section class="col-lg-8">
+        <h1 class="h3 fw-bold mb-3">Servicios</h1>
+        @if (Model.Servicios.Count == 0)
+        {
+            <p class="text-muted fs-4">Todavía no hay servicios. Agrega el primero en <a asp-controller="Servicio" asp-action="Index">Precios</a>.</p>
+        }
+        <div class="row row-cols-2 row-cols-md-3 g-4 mb-4">
+            @foreach (var servicio in Model.Servicios)
+            {
+                <div class="col">
+                    <div class="card h-100 overflow-hidden border-2 border-primary">
+                        <button type="button" class="btn btn-primary boton-servicio flex-grow-1 rounded-0 fs-1">
+                            <b class="d-block text-uppercase text-break display-5 fw-bold">@servicio.Nombre</b>
+                            <span>@servicio.Monto.EnPesos()</span>
+                        </button>
+                        <button type="button" class="btn btn-light w-100 rounded-0 py-3 fs-4 fw-semibold text-primary"
+                                data-bs-toggle="modal" data-bs-target="#ventanaMonto"
+                                aria-label="Cobrar otro monto por @servicio.Nombre">Otro monto</button>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <h2 class="h3 fw-bold mb-3">Productos</h2>
+        @if (Model.Productos.Count == 0 && Model.OtrosProductos.Count == 0)
+        {
+            <p class="text-muted fs-4">Todavía no hay productos. Agrega el primero en <a asp-controller="Producto" asp-action="Index">Precios</a>.</p>
+        }
+        <div class="row row-cols-2 row-cols-md-3 g-4 mb-4">
+            @foreach (var producto in Model.Productos)
+            {
+                <div class="col">
+                    <div class="card h-100 overflow-hidden border-2 border-cafe">
+                        <button type="button" class="btn btn-cafe flex-grow-1 rounded-0 py-3 fs-4">
+                            <b class="d-block text-uppercase text-break fs-3 lh-sm">@producto.Nombre</b>
+                            <span>@producto.Monto.EnPesos()</span>
+                        </button>
+                        <button type="button" class="btn btn-light w-100 rounded-0 py-2 fs-5 fw-semibold text-cafe"
+                                data-bs-toggle="modal" data-bs-target="#ventanaMonto"
+                                aria-label="Cobrar otro monto por @producto.Nombre">Otro monto</button>
+                    </div>
+                </div>
+            }
+        </div>
+        @if (Model.OtrosProductos.Count > 0)
+        {
+            <button type="button" class="btn btn-outline-cafe w-100 py-3 fs-4 fw-semibold"
+                    data-bs-toggle="modal" data-bs-target="#ventanaProductos">Más productos</button>
+        }
+    </section>
+
+    <section class="col-lg-4">
+        <div class="card border-0 bg-primary-subtle mb-4">
+            <div class="card-body p-4 fs-4">
+                Hoy, @fechaHoy
+                <strong class="d-block display-4 fw-bold text-nowrap">@Model.TotalVentas.EnPesos()</strong> cobrado
+                <div class="mt-2"><strong class="fs-2">@Model.CantidadServicios</strong> @(Model.CantidadServicios == 1 ? "servicio hecho" : "servicios hechos")</div>
+            </div>
+        </div>
+
+        <h2 class="h3 fw-bold mb-3">Ventas de hoy</h2>
+        @if (Model.Ventas.Count == 0)
+        {
+            <p class="text-muted fs-4">Todavía no hay ventas hoy.</p>
+        }
+        else
+        {
+            <table class="table align-middle fs-4">
+                <thead>
+                    <tr>
+                        <th>Venta</th>
+                        <th class="text-end">Cobrado</th>
+                        <th><span class="visually-hidden">Quitar</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var venta in Model.Ventas)
+                    {
+                        <tr>
+                            <td class="text-break">@venta.Nombre<small class="d-block text-muted fs-5">@venta.Fecha.ToString("HH:mm")</small></td>
+                            <td class="text-end fw-bold">@venta.MontoCobrado.EnPesos()</td>
+                            <td class="text-end">
+                                <button type="button" class="btn btn-link link-danger fs-5 fw-semibold p-0" aria-label="Quitar @venta.Nombre de las @venta.Fecha.ToString("HH:mm")">Quitar</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+</div>
