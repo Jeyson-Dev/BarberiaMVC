@@ -18,7 +18,10 @@
             {
                 <div class="col">
                     <div class="card h-100 overflow-hidden border-2 border-primary">
-                        <button type="button" class="btn btn-primary boton-servicio flex-grow-1 rounded-0 fs-1">
+                        @* NUEVO: EL BOTON USA EL FORMULARIO "cobrarServicio" DEL FINAL Y LE AGREGA SU PROPIO servicioId.
+                           NO ENVIA montoCobrado, ASI QUE LLEGA NULL Y SE COBRA EL PRECIO NORMAL *@
+                        <button type="submit" form="cobrarServicio" name="servicioId" value="@servicio.Id"
+                                class="btn btn-primary boton-servicio flex-grow-1 rounded-0 fs-1">
                             <b class="d-block text-uppercase text-break display-5 fw-bold">@servicio.Nombre</b>
                             <span>@servicio.Monto.EnPesos()</span>
                         </button>
@@ -40,7 +43,8 @@
             {
                 <div class="col">
                     <div class="card h-100 overflow-hidden border-2 border-cafe">
-                        <button type="button" class="btn btn-cafe flex-grow-1 rounded-0 py-3 fs-4">
+                        <button type="submit" form="cobrarProducto" name="productoId" value="@producto.Id"
+                                class="btn btn-cafe flex-grow-1 rounded-0 py-3 fs-4">
                             <b class="d-block text-uppercase text-break fs-3 lh-sm">@producto.Nombre</b>
                             <span>@producto.Monto.EnPesos()</span>
                         </button>
@@ -99,6 +103,10 @@
     </section>
 </div>
 
+@* NUEVO: UN FORMULARIO PARA TODOS LOS SERVICIOS Y OTRO PARA TODOS LOS PRODUCTOS. CADA BOTON APORTA SU Id *@
+<form id="cobrarServicio" asp-action="RegistrarServicio" method="post"></form>
+<form id="cobrarProducto" asp-action="RegistrarProducto" method="post"></form>
+
 @* VENTANITA DE "OTRO MONTO". POR AHORA SOLO ES EL DISEÑO: EL NOMBRE Y EL PRECIO SON DE EJEMPLO *@
 <div class="modal fade" id="ventanaMonto" tabindex="-1" aria-labelledby="ventanaNombre" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -142,7 +150,8 @@
                         <button type="button" class="btn btn-outline-cafe btn-lg"
                                 data-bs-toggle="modal" data-bs-target="#ventanaMonto"
                                 aria-label="Cobrar otro monto por @producto.Nombre">Otro monto</button>
-                        <button type="button" class="btn btn-cafe btn-lg px-4" aria-label="Cobrar @producto.Nombre">Cobrar</button>
+                        <button type="submit" form="cobrarProducto" name="productoId" value="@producto.Id"
+                                class="btn btn-cafe btn-lg px-4" aria-label="Cobrar @producto.Nombre">Cobrar</button>
                     </li>
                 }
             </ul>
