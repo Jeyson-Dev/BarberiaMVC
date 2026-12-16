@@ -7,13 +7,13 @@
     var mesActual = DateTime.Today.ToString("MMMM", espanol);
 }
 
-<div class="row g-5">
+<div class="row g-4 g-xl-5">
     <section class="col-lg-5">
-        <h1 class="h3 fw-bold mb-3">Anotar un gasto</h1>
+        <h1 class="titulo">Anotar un gasto</h1>
 
         @* NUEVO: LOS CAMPOS ESTAN EN Gasto/_Campos.cshtml. EL MODELO DE ESTA PAGINA ES ResumenGastosViewModel,
            QUE NO TIENE Nombre NI Monto, POR ESO SE LE PASA UN Gasto NUEVO CON LA FECHA DE HOY *@
-        <form asp-action="Crear" method="post">
+        <form class="panel" asp-action="Crear" method="post">
             <partial name="_Campos" model="new Gasto { Fecha = DateTime.Today }" />
 
             <button type="submit" class="btn btn-primary btn-lg w-100 py-3 fs-4 fw-semibold">Guardar gasto</button>
@@ -21,21 +21,22 @@
     </section>
 
     <section class="col-lg-7">
-        <div class="card border-0 bg-primary-subtle mb-4">
-            <div class="card-body p-4 fs-4">
+        <div class="total mb-4">
+            <div>
                 Gastos de @mesActual
-                <strong class="d-block display-4 fw-bold">@Model.TotalGastosMes.EnPesos()</strong>
+                <strong class="cifra">@Model.TotalGastosMes.EnPesos()</strong>
             </div>
         </div>
 
-        <h2 class="h3 fw-bold mb-3">Este mes</h2>
+        <h2 class="titulo">Este mes</h2>
         @if (Model.ListaGastosMes.Count == 0)
         {
             <p class="text-muted fs-4">Todavía no hay gastos este mes.</p>
         }
         else
         {
-            <table class="table align-middle fs-4">
+            <div class="panel">
+            <table class="table align-middle mb-0">
                 <thead>
                     <tr>
                         <th>Gasto</th>
@@ -48,20 +49,21 @@
                     @foreach (var gasto in Model.ListaGastosMes)
                     {
                         <tr>
-                            <td class="text-break">@gasto.Nombre<small class="d-block text-muted fs-5">@gasto.Descripcion</small></td>
-                            <td class="text-nowrap fs-5">@gasto.Fecha.ToString("d MMM", espanol)</td>
+                            <td class="text-break">@gasto.Nombre<small class="d-block text-muted">@gasto.Descripcion</small></td>
+                            <td class="text-nowrap">@gasto.Fecha.ToString("d MMM", espanol)</td>
                             <td class="text-end fw-bold text-nowrap">@gasto.Monto.EnPesos()</td>
                             <td class="text-end">
                                 @* NUEVO: CADA FILA TIENE SU FORMULARIO CON EL Id DE ESE GASTO *@
                                 <form asp-action="Eliminar" asp-route-id="@gasto.Id" method="post"
                                       onsubmit="return confirm('¿Quitar este gasto?')">
-                                    <button type="submit" class="btn btn-link link-danger fs-5 fw-semibold p-0" aria-label="Quitar @gasto.Nombre">Quitar</button>
+                                    <button type="submit" class="btn btn-link quitar" aria-label="Quitar @gasto.Nombre">Quitar</button>
                                 </form>
                             </td>
                         </tr>
                     }
                 </tbody>
             </table>
+            </div>
         }
     </section>
 </div>

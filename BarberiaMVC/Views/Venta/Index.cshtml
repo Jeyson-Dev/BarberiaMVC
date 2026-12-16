@@ -6,26 +6,26 @@
     var fechaHoy = DateTime.Today.ToString("dddd d 'de' MMMM", CultureInfo.GetCultureInfo("es"));
 }
 
-<div class="row g-4">
+<div class="row g-4 g-xl-5">
     <section class="col-lg-8">
-        <h1 class="h3 fw-bold mb-3">Servicios</h1>
+        <h1 class="titulo">Servicios</h1>
         @if (Model.Servicios.Count == 0)
         {
             <p class="text-muted fs-4">Todavía no hay servicios. Agrega el primero en <a asp-controller="Servicio" asp-action="Index">Precios</a>.</p>
         }
-        <div class="row row-cols-2 row-cols-md-3 g-4 mb-4">
+        <div class="cuadricula servicios">
             @foreach (var servicio in Model.Servicios)
             {
-                <div class="col">
-                    <div class="card h-100 overflow-hidden border-2 border-primary">
+                <div>
+                    <div class="tarjeta tarjeta-servicio">
                         @* NUEVO: EL BOTON USA EL FORMULARIO "cobrarServicio" DEL FINAL Y LE AGREGA SU PROPIO servicioId.
                            NO ENVIA montoCobrado, ASI QUE LLEGA NULL Y SE COBRA EL PRECIO NORMAL *@
                         <button type="submit" form="cobrarServicio" name="servicioId" value="@servicio.Id"
-                                class="btn btn-primary boton-servicio flex-grow-1 rounded-0 fs-1">
-                            <b class="d-block text-uppercase text-break display-5 fw-bold">@servicio.Nombre</b>
+                                class="cobrar boton-servicio">
+                            <b class="text-break">@servicio.Nombre</b>
                             <span>@servicio.Monto.EnPesos()</span>
                         </button>
-                        <button type="button" class="btn btn-light w-100 rounded-0 py-3 fs-4 fw-semibold text-primary"
+                        <button type="button" class="otro-monto"
                                 data-bs-toggle="modal" data-bs-target="#ventanaMonto"
                                 data-url="@Url.Action("RegistrarServicio")" data-campo="servicioId" data-id="@servicio.Id"
                                 data-nombre="@servicio.Nombre" data-precio="@servicio.Monto.EnPesos()"
@@ -35,22 +35,29 @@
             }
         </div>
 
-        <h2 class="h3 fw-bold mb-3">Productos</h2>
+        <h2 class="titulo">Productos</h2>
         @if (Model.Productos.Count == 0 && Model.OtrosProductos.Count == 0)
         {
             <p class="text-muted fs-4">Todavía no hay productos. Agrega el primero en <a asp-controller="Producto" asp-action="Index">Precios</a>.</p>
         }
-        <div class="row row-cols-2 row-cols-md-3 g-4 mb-4">
+        <div class="cuadricula productos">
             @foreach (var producto in Model.Productos)
             {
-                <div class="col">
-                    <div class="card h-100 overflow-hidden border-2 border-cafe">
+                <div>
+                    <div class="tarjeta tarjeta-producto">
                         <button type="submit" form="cobrarProducto" name="productoId" value="@producto.Id"
-                                class="btn btn-cafe flex-grow-1 rounded-0 py-3 fs-4">
-                            <b class="d-block text-uppercase text-break fs-3 lh-sm">@producto.Nombre</b>
-                            <span>@producto.Monto.EnPesos()</span>
+                                class="cobrar">
+                            @if (string.IsNullOrEmpty(producto.Imagen))
+                            {
+                                <span class="foto foto-chica fs-4 fw-bold" aria-hidden="true">@StringInfo.GetNextTextElement(producto.Nombre).ToUpper()</span>
+                            }
+                            else
+                            {
+                                <img src="~/img/productos/@producto.Imagen" class="foto foto-chica" alt="" />
+                            }
+                            <span class="text-break"><b class="d-block">@producto.Nombre</b>@producto.Monto.EnPesos()</span>
                         </button>
-                        <button type="button" class="btn btn-light w-100 rounded-0 py-2 fs-5 fw-semibold text-cafe"
+                        <button type="button" class="otro-monto"
                                 data-bs-toggle="modal" data-bs-target="#ventanaMonto"
                                 data-url="@Url.Action("RegistrarProducto")" data-campo="productoId" data-id="@producto.Id"
                                 data-nombre="@producto.Nombre" data-precio="@producto.Monto.EnPesos()"
@@ -61,28 +68,30 @@
         </div>
         @if (Model.OtrosProductos.Count > 0)
         {
-            <button type="button" class="btn btn-outline-cafe w-100 py-3 fs-4 fw-semibold"
+            <button type="button" class="btn btn-outline-primary btn-lg w-100 py-3 fw-semibold"
                     data-bs-toggle="modal" data-bs-target="#ventanaProductos">Más productos</button>
         }
     </section>
 
     <section class="col-lg-4">
-        <div class="card border-0 bg-primary-subtle mb-4">
-            <div class="card-body p-4 fs-4">
+        <div class="total mb-4">
+            <div>
                 Hoy, @fechaHoy
-                <strong class="d-block display-4 fw-bold text-nowrap">@Model.TotalVentas.EnPesos()</strong> cobrado
-                <div class="mt-2"><strong class="fs-2">@Model.CantidadServicios</strong> @(Model.CantidadServicios == 1 ? "servicio hecho" : "servicios hechos")</div>
+                <strong class="cifra">@Model.TotalVentas.EnPesos()</strong>
+                <div class="etiqueta"><strong>@Model.CantidadServicios</strong> @(Model.CantidadServicios == 1 ? "servicio hecho" : "servicios hechos")</div>
             </div>
         </div>
 
-        <h2 class="h3 fw-bold mb-3">Ventas de hoy</h2>
+        <h2 class="titulo">Ventas de hoy</h2>
         @if (Model.Ventas.Count == 0)
         {
             <p class="text-muted fs-4">Todavía no hay ventas hoy.</p>
         }
         else
         {
-            <table class="table align-middle fs-4">
+            @* tabindex PERMITE BAJAR POR LA LISTA CON EL TECLADO *@
+            <div class="panel lista-ventas" tabindex="0" role="region" aria-label="Ventas de hoy">
+            <table class="table align-middle mb-0">
                 <thead>
                     <tr>
                         <th>Venta</th>
@@ -99,19 +108,20 @@
                             : diferencia < 0 ? $", descuento de {Math.Abs(diferencia).EnPesos()}"
                             : "";
                         <tr>
-                            <td class="text-break">@venta.Nombre<small class="d-block text-muted fs-5">@venta.Fecha.ToString("HH:mm")@detalle</small></td>
-                            <td class="text-end fw-bold">@venta.MontoCobrado.EnPesos()</td>
+                            <td class="text-break">@venta.Nombre<small class="d-block text-muted">@venta.Fecha.ToString("HH:mm")@detalle</small></td>
+                            <td class="text-end fw-bold text-nowrap">@venta.MontoCobrado.EnPesos()</td>
                             <td class="text-end">
                                 @* NUEVO: asp-route-ventaId PORQUE EL PARAMETRO DEL CONTROLLER SE LLAMA ventaId *@
                                 <form asp-action="Eliminar" asp-route-ventaId="@venta.Id" method="post"
                                       onsubmit="return confirm('¿Quitar esta venta?')">
-                                    <button type="submit" class="btn btn-link link-danger fs-5 fw-semibold p-0" aria-label="Quitar @venta.Nombre de las @venta.Fecha.ToString("HH:mm")">Quitar</button>
+                                    <button type="submit" class="btn btn-link quitar" aria-label="Quitar @venta.Nombre de las @venta.Fecha.ToString("HH:mm")">Quitar</button>
                                 </form>
                             </td>
                         </tr>
                     }
                 </tbody>
             </table>
+            </div>
         }
     </section>
 </div>
@@ -162,13 +172,13 @@
                             <b>@producto.Nombre</b>
                             <span class="d-block text-muted">@producto.Monto.EnPesos()</span>
                         </div>
-                        <button type="button" class="btn btn-outline-cafe btn-lg"
+                        <button type="button" class="btn btn-outline-primary btn-lg"
                                 data-bs-toggle="modal" data-bs-target="#ventanaMonto"
                                 data-url="@Url.Action("RegistrarProducto")" data-campo="productoId" data-id="@producto.Id"
                                 data-nombre="@producto.Nombre" data-precio="@producto.Monto.EnPesos()"
                                 aria-label="Cobrar otro monto por @producto.Nombre">Otro monto</button>
                         <button type="submit" form="cobrarProducto" name="productoId" value="@producto.Id"
-                                class="btn btn-cafe btn-lg px-4" aria-label="Cobrar @producto.Nombre">Cobrar</button>
+                                class="btn btn-primary btn-lg px-4" aria-label="Cobrar @producto.Nombre">Cobrar</button>
                     </li>
                 }
             </ul>

@@ -21,7 +21,7 @@
 }
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <h1 class="h2 fw-bold mb-0">¿Cuánto gané?</h1>
+    <h1 class="titulo mb-0">¿Cuánto gané?</h1>
     <div class="btn-group">
         @foreach (var periodo in periodos)
         {
@@ -51,42 +51,43 @@
 
 <div class="row g-4 mb-4">
     <div class="col-md-4">
-        <div class="card h-100 border-0 bg-body-secondary">
-            <div class="card-body p-4 fs-4">
+        <div class="panel h-100">
+            <div class="fs-5">
                 Entró
-                <strong class="d-block display-5 fw-bold">@Model.Ingresos.EnPesos()</strong>
+                <strong class="cifra">@Model.Ingresos.EnPesos()</strong>
             </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card h-100 border-0 bg-body-secondary">
-            <div class="card-body p-4 fs-4">
+        <div class="panel h-100">
+            <div class="fs-5">
                 Salió
-                <strong class="d-block display-5 fw-bold">@Model.Gastos.EnPesos()</strong>
+                <strong class="cifra">@Model.Gastos.EnPesos()</strong>
             </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card h-100 border-0 text-white @(Model.Ganancia < 0 ? "bg-danger" : "bg-success")">
-            <div class="card-body p-4 fs-4">
+        <div class="total h-100 @(Model.Ganancia < 0 ? "pierde" : "gana")">
+            <div class="fs-5">
                 @(Model.Ganancia < 0 ? "Te falta" : "Te queda")
-                <strong class="d-block display-5 fw-bold">@Math.Abs(Model.Ganancia).EnPesos()</strong>
+                <strong class="cifra">@Math.Abs(Model.Ganancia).EnPesos()</strong>
             </div>
         </div>
     </div>
 </div>
 
 @* NUEVO: YA SON DATOS REALES. LOS CALCULA ResumenService *@
-<p class="fs-4">De lo que entró, <b>@Model.Propinas.EnPesos()</b> fueron propina.</p>
+<p class="fs-5">De lo que entró, <b>@Model.Propinas.EnPesos()</b> fueron propina.</p>
 
-<h2 class="h3 fw-bold mb-3">Lo que vendiste</h2>
+<h2 class="titulo">Lo que vendiste</h2>
 @if (Model.Vendidos.Count == 0)
 {
     <p class="text-muted fs-4">No hay ventas en estas fechas.</p>
 }
 else
 {
-    <table class="table align-middle fs-4">
+    <div class="panel">
+    <table class="table align-middle mb-0">
         <thead>
             <tr>
                 <th>Nombre</th>
@@ -103,4 +104,5 @@ else
             }
         </tbody>
     </table>
+    </div>
 }
