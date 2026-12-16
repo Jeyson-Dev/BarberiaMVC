@@ -71,5 +71,20 @@ namespace BarberiaMVC.Controllers
 
             return RedirectToAction("Index");
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Eliminar(int ventaId)
+        {
+            var ventaRegistrada = await _venta.EliminarVenta(ventaId);
+
+            if (!ventaRegistrada)
+            {
+                TempData["Error"] = "Error al eliminar la venta.";
+                return RedirectToAction("Index");
+            }
+
+            return RedirectToAction("Index");
+        }
     }
 }
