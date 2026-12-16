@@ -76,20 +76,31 @@
     </div>
 </div>
 
-@* DATOS DE EJEMPLO: RESUMENPERIODO TODAVIA NO TRAE LAS PROPINAS NI LO VENDIDO *@
-<p class="fs-4">De lo que entró, <b>RD$100</b> fueron propina. <span class="badge text-bg-warning">Ejemplo</span></p>
+@* NUEVO: YA SON DATOS REALES. LOS CALCULA ResumenService *@
+<p class="fs-4">De lo que entró, <b>@Model.Propinas.EnPesos()</b> fueron propina.</p>
 
-<h2 class="h3 fw-bold mb-3">Lo que vendiste <span class="badge text-bg-warning fs-6 align-middle">Ejemplo</span></h2>
-<table class="table align-middle fs-4">
-    <thead>
-        <tr>
-            <th>Nombre</th>
-            <th class="text-end">Cantidad</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr><td>Corte</td><td class="text-end fw-bold">3</td></tr>
-        <tr><td>Cera</td><td class="text-end fw-bold">2</td></tr>
-        <tr><td>Barba</td><td class="text-end fw-bold">1</td></tr>
-    </tbody>
-</table>
+<h2 class="h3 fw-bold mb-3">Lo que vendiste</h2>
+@if (Model.Vendidos.Count == 0)
+{
+    <p class="text-muted fs-4">No hay ventas en estas fechas.</p>
+}
+else
+{
+    <table class="table align-middle fs-4">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th class="text-end">Cantidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var vendido in Model.Vendidos)
+            {
+                <tr>
+                    <td class="text-break">@vendido.Nombre</td>
+                    <td class="text-end fw-bold">@vendido.Cantidad</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
