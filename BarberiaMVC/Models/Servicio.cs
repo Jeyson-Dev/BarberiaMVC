@@ -13,6 +13,8 @@ namespace BarberiaMVC.Models
 
         [Required(ErrorMessage = "El monto es requerido")]
         [Range(1, 99999, ErrorMessage = "El monto debe ser un valor positivo")]
+        // NUEVO: SOLO NUMEROS ENTEROS, PORQUE EN LA BARBERIA NO SE USAN DECIMALES
+        [RegularExpression(@"^\d+$", ErrorMessage = "El monto no lleva decimales")]
         public decimal Monto { get; set; }
 
         [MaxLength(1000, ErrorMessage = "La descripción no puede exceder los 1000 caracteres")]
