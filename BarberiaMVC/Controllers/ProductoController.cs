@@ -30,6 +30,9 @@ namespace BarberiaMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Crear(Producto producto, IFormFile? foto)
         {
+            // EL Id LO PONE LA BASE DE DATOS. SI LLEGA UNO EN EL FORMULARIO, SE IGNORA
+            producto.Id = 0;
+
             // NUEVO: EL NOMBRE DE LA IMAGEN LO PONE EL SERVIDOR, NUNCA EL FORMULARIO
             producto.Imagen = null;
 
