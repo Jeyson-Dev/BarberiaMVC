@@ -241,8 +241,30 @@
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
 }
 
+/* EL 30% HACE QUE NUNCA HAYA MAS DE 3 POR FILA: LOS 6 PRODUCTOS QUEDAN EN DOS FILAS PAREJAS */
 .productos {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(max(220px, 30%), 1fr));
+}
+
+.catalogo {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+/* EN EL CATALOGO LA FOTO VA ARRIBA Y GRANDE */
+.tarjeta-producto .foto {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.catalogo .tarjeta-producto .cobrar {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.catalogo .tarjeta-producto .foto {
+  width: 100%;
+  height: 150px;
+  font-size: 3.5rem;
 }
 
 .tarjeta {

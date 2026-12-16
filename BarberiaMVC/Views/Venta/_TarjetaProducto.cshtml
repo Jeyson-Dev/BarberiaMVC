@@ -1,0 +1,24 @@
+@using System.Globalization
+@model Producto
+@* TARJETA DE UN PRODUCTO. SE USA EN LA PANTALLA VENDER Y EN EL CATALOGO DE "MAS PRODUCTOS" *@
+<div>
+    <div class="tarjeta tarjeta-producto">
+        <button type="submit" form="cobrarProducto" name="productoId" value="@Model.Id"
+                class="cobrar">
+            @if (string.IsNullOrEmpty(Model.Imagen))
+            {
+                <span class="foto foto-chica" aria-hidden="true">@StringInfo.GetNextTextElement(Model.Nombre).ToUpper()</span>
+            }
+            else
+            {
+                <img src="~/img/productos/@Model.Imagen" class="foto foto-chica" alt="" />
+            }
+            <span class="text-break"><b class="d-block">@Model.Nombre</b>@Model.Monto.EnPesos()</span>
+        </button>
+        <button type="button" class="otro-monto"
+                data-bs-toggle="modal" data-bs-target="#ventanaMonto"
+                data-url="@Url.Action("RegistrarProducto")" data-campo="productoId" data-id="@Model.Id"
+                data-nombre="@Model.Nombre" data-precio="@Model.Monto.EnPesos()"
+                aria-label="Cobrar otro monto por @Model.Nombre">Cobré otro precio</button>
+    </div>
+</div>

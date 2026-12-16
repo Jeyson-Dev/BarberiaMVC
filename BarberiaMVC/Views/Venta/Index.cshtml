@@ -45,27 +45,7 @@
         <div class="cuadricula productos">
             @foreach (var producto in Model.Productos)
             {
-                <div>
-                    <div class="tarjeta tarjeta-producto">
-                        <button type="submit" form="cobrarProducto" name="productoId" value="@producto.Id"
-                                class="cobrar">
-                            @if (string.IsNullOrEmpty(producto.Imagen))
-                            {
-                                <span class="foto foto-chica fs-4 fw-bold" aria-hidden="true">@StringInfo.GetNextTextElement(producto.Nombre).ToUpper()</span>
-                            }
-                            else
-                            {
-                                <img src="~/img/productos/@producto.Imagen" class="foto foto-chica" alt="" />
-                            }
-                            <span class="text-break"><b class="d-block">@producto.Nombre</b>@producto.Monto.EnPesos()</span>
-                        </button>
-                        <button type="button" class="otro-monto"
-                                data-bs-toggle="modal" data-bs-target="#ventanaMonto"
-                                data-url="@Url.Action("RegistrarProducto")" data-campo="productoId" data-id="@producto.Id"
-                                data-nombre="@producto.Nombre" data-precio="@producto.Monto.EnPesos()"
-                                aria-label="Cobrar otro monto por @producto.Nombre">Cobré otro precio</button>
-                    </div>
-                </div>
+                <partial name="_TarjetaProducto" model="producto" />
             }
         </div>
         @if (Model.OtrosProductos.Count > 0)
@@ -160,32 +140,23 @@
     </div>
 </div>
 
-@* LISTA CON LOS PRODUCTOS QUE NO CABEN EN LA PANTALLA PRINCIPAL *@
+@* CATALOGO CON LOS PRODUCTOS QUE NO CABEN EN LA PANTALLA PRINCIPAL. USA LA MISMA TARJETA, CON LA FOTO GRANDE *@
 <div class="modal fade" id="ventanaProductos" tabindex="-1" aria-labelledby="tituloProductos" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
-            <div class="modal-header">
+            <div class="modal-header px-4">
                 <h2 class="modal-title h2" id="tituloProductos">Más productos</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                <button type="button" class="btn btn-outline-primary btn-lg ms-auto" data-bs-dismiss="modal">Cerrar</button>
             </div>
-            <ul class="modal-body list-group list-group-flush p-0 fs-4">
-                @foreach (var producto in Model.OtrosProductos)
-                {
-                    <li class="list-group-item d-flex flex-wrap align-items-center gap-3 px-4 py-3">
-                        <div class="flex-grow-1 text-break">
-                            <b>@producto.Nombre</b>
-                            <span class="d-block text-muted">@producto.Monto.EnPesos()</span>
-                        </div>
-                        <button type="button" class="btn btn-outline-primary btn-lg"
-                                data-bs-toggle="modal" data-bs-target="#ventanaMonto"
-                                data-url="@Url.Action("RegistrarProducto")" data-campo="productoId" data-id="@producto.Id"
-                                data-nombre="@producto.Nombre" data-precio="@producto.Monto.EnPesos()"
-                                aria-label="Cobrar otro monto por @producto.Nombre">Cobré otro precio</button>
-                        <button type="submit" form="cobrarProducto" name="productoId" value="@producto.Id"
-                                class="btn btn-primary btn-lg px-4" aria-label="Cobrar @producto.Nombre">Cobrar</button>
-                    </li>
-                }
-            </ul>
+            <div class="modal-body p-4">
+                <p class="ayuda mt-0">Toca el producto que vendiste.</p>
+                <div class="cuadricula catalogo mb-0">
+                    @foreach (var producto in Model.OtrosProductos)
+                    {
+                        <partial name="_TarjetaProducto" model="producto" />
+                    }
+                </div>
+            </div>
         </div>
     </div>
 </div>
