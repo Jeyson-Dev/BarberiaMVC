@@ -44,6 +44,7 @@ namespace BarberiaMVC.Controllers
                 producto.Imagen = await _fotoService.Guardar(foto);
 
             await _productoService.AgregarProducto(producto);
+            TempData["Exito"] = "¡Listo! Producto agregado";
             return RedirectToAction(nameof(Index));
         }
 
@@ -83,6 +84,7 @@ namespace BarberiaMVC.Controllers
             if (foto != null)
                 _fotoService.Borrar(fotoAnterior);
 
+            TempData["Exito"] = "¡Listo! Cambios guardados";
             return RedirectToAction(nameof(Index));
         }
 
@@ -98,6 +100,7 @@ namespace BarberiaMVC.Controllers
             // NUEVO: SIN EL PRODUCTO, SU FOTO YA NO SIRVE
             _fotoService.Borrar(producto?.Imagen);
 
+            TempData["Exito"] = "Listo, se eliminó el producto";
             return RedirectToAction(nameof(Index));
         }
 

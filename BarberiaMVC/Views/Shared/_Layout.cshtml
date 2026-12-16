@@ -55,6 +55,10 @@
         {
             <div class="alert alert-danger fs-5" role="alert">@error</div>
         }
+        @if (TempData["Exito"] is string exito)
+        {
+            <div class="aviso" role="status">@exito</div>
+        }
         @RenderBody()
     </main>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

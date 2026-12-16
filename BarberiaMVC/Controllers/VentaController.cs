@@ -65,6 +65,7 @@ namespace BarberiaMVC.Controllers
                 return RedirectToAction("Index");
             }
 
+            TempData["Exito"] = "¡Listo! Venta anotada";
             return RedirectToAction("Index");
         }
 
@@ -88,6 +89,7 @@ namespace BarberiaMVC.Controllers
                 return RedirectToAction("Index");
             }
 
+            TempData["Exito"] = "¡Listo! Venta anotada";
             return RedirectToAction("Index");
         }
 
@@ -103,6 +105,7 @@ namespace BarberiaMVC.Controllers
                 return RedirectToAction("Index");
             }
 
+            TempData["Exito"] = "Listo, se quitó la venta";
             return RedirectToAction("Index");
         }
     }

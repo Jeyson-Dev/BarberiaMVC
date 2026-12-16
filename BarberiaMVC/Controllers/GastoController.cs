@@ -48,6 +48,10 @@ namespace BarberiaMVC.Controllers
             gasto.Id = 0;
 
             await _gastoService.AgregarGasto(gasto);
+
+            // LA LISTA SOLO TIENE ESTE MES: SI ES DE OTRO, SE AVISA PARA QUE NO PAREZCA QUE SE PERDIO
+            var esDeEsteMes = gasto.Fecha.Year == DateTime.Today.Year && gasto.Fecha.Month == DateTime.Today.Month;
+            TempData["Exito"] = esDeEsteMes ? "¡Listo! Gasto guardado" : $"¡Listo! Gasto guardado en {gasto.Fecha:MMMM yyyy}";
             return RedirectToAction("Index");
         }
 
@@ -62,6 +66,7 @@ namespace BarberiaMVC.Controllers
                 return RedirectToAction("Index");
             }
 
+            TempData["Exito"] = "Listo, se quitó el gasto";
             return RedirectToAction("Index");
         }
     }

@@ -35,6 +35,7 @@ namespace BarberiaMVC.Controllers
             servicio.Id = 0;
 
             await _servicioService.AgregarServicio(servicio);
+            TempData["Exito"] = "¡Listo! Servicio agregado";
             return RedirectToAction(nameof(Index));
         }
 
@@ -58,6 +59,7 @@ namespace BarberiaMVC.Controllers
             if(!editado)
                 return NotFound();
 
+            TempData["Exito"] = "¡Listo! Cambios guardados";
             return RedirectToAction(nameof(Index));
         }
 
@@ -69,6 +71,7 @@ namespace BarberiaMVC.Controllers
             if (!eliminado)
                 return NotFound();
 
+            TempData["Exito"] = "Listo, se eliminó el servicio";
             return RedirectToAction(nameof(Index));
         }
     }
