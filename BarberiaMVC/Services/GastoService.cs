@@ -30,5 +30,18 @@ namespace BarberiaMVC.Services
             return true;
         }
 
+        // TRAE TODOS LOS GASTOS. SI NO HAY NINGUNO DEVUELVE UNA LISTA VACIA
+        public async Task<List<Gasto>> ListarGastosMes()
+        {
+            var hoy = DateTime.Today;
+            var fechaInicio = new DateTime(hoy.Year, hoy.Month, 1);
+            var fechaFin = fechaInicio.AddMonths(1);
+
+            return await _context.Gastos
+                .Where(g => g.Fecha >= fechaInicio && g.Fecha < fechaFin)
+                .OrderByDescending(g => g.Fecha)
+                .ToListAsync();
+        }
+
     }
 }
