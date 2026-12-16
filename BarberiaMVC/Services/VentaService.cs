@@ -89,5 +89,17 @@ namespace BarberiaMVC.Services
                 .Where(v => v.Fecha >= fechaInicio && v.Fecha < fechaFin)
                 .SumAsync(v => v.MontoCobrado);
         }
+
+        public async Task<bool> EliminarVenta(int ventaId)
+        {
+            var venta = await _context.Ventas.FindAsync(ventaId);
+            if (venta is null)
+                return false;
+
+            _context.Ventas.Remove(venta);
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
     }
 }
