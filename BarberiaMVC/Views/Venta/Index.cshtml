@@ -97,7 +97,11 @@
                             <td class="text-break">@venta.Nombre<small class="d-block text-muted fs-5">@venta.Fecha.ToString("HH:mm")</small></td>
                             <td class="text-end fw-bold">@venta.MontoCobrado.EnPesos()</td>
                             <td class="text-end">
-                                <button type="button" class="btn btn-link link-danger fs-5 fw-semibold p-0" aria-label="Quitar @venta.Nombre de las @venta.Fecha.ToString("HH:mm")">Quitar</button>
+                                @* NUEVO: asp-route-ventaId PORQUE EL PARAMETRO DEL CONTROLLER SE LLAMA ventaId *@
+                                <form asp-action="Eliminar" asp-route-ventaId="@venta.Id" method="post"
+                                      onsubmit="return confirm('¿Quitar esta venta?')">
+                                    <button type="submit" class="btn btn-link link-danger fs-5 fw-semibold p-0" aria-label="Quitar @venta.Nombre de las @venta.Fecha.ToString("HH:mm")">Quitar</button>
+                                </form>
                             </td>
                         </tr>
                     }
