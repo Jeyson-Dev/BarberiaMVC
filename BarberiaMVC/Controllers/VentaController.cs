@@ -54,14 +54,14 @@ namespace BarberiaMVC.Controllers
             // NUEVO: SI EL MONTO NO SE PUDO LEER LLEGA COMO NULL, Y SIN ESTO SE COBRARIA EL PRECIO NORMAL POR ERROR
             if (!ModelState.IsValid)
             {
-                TempData["Error"] = "El monto no es válido.";
+                TempData["Error"] = "No se anotó la venta. Escribe el precio solo con números.";
                 return RedirectToAction("Index");
             }
 
             var ventaRegistrada = await _venta.RegistrarVentaServicio(servicioId, montoCobrado);
             if (!ventaRegistrada)
             {
-                TempData["Error"] = "Error al registrar la venta.";
+                TempData["Error"] = "No se anotó la venta. Inténtalo otra vez. El precio puede ser hasta 99999.";
                 return RedirectToAction("Index");
             }
 
@@ -78,14 +78,14 @@ namespace BarberiaMVC.Controllers
             // NUEVO: SI EL MONTO NO SE PUDO LEER LLEGA COMO NULL, Y SIN ESTO SE COBRARIA EL PRECIO NORMAL POR ERROR
             if (!ModelState.IsValid)
             {
-                TempData["Error"] = "El monto no es válido.";
+                TempData["Error"] = "No se anotó la venta. Escribe el precio solo con números.";
                 return RedirectToAction("Index");
             }
 
             var ventaRegistrada = await _venta.RegistrarVentaProducto(productoId, montoCobrado);
             if (!ventaRegistrada)
             {
-                TempData["Error"] = "Error al registrar la venta.";
+                TempData["Error"] = "No se anotó la venta. Inténtalo otra vez. El precio puede ser hasta 99999.";
                 return RedirectToAction("Index");
             }
 
@@ -101,7 +101,7 @@ namespace BarberiaMVC.Controllers
 
             if (!ventaRegistrada)
             {
-                TempData["Error"] = "Error al eliminar la venta.";
+                TempData["Error"] = "Esa venta ya se había quitado.";
                 return RedirectToAction("Index");
             }
 

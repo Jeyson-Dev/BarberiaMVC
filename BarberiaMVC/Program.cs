@@ -32,9 +32,9 @@ namespace BarberiaMVC
             builder.Services.AddControllersWithViews(opciones =>
             {
                 var mensajes = opciones.ModelBindingMessageProvider;
-                mensajes.SetValueMustNotBeNullAccessor(_ => "Este campo es requerido");
-                mensajes.SetAttemptedValueIsInvalidAccessor((_, _) => "El valor no es válido");
-                mensajes.SetValueMustBeANumberAccessor(_ => "Escribe solo números");
+                mensajes.SetValueMustNotBeNullAccessor(_ => "No dejes este espacio vacío");
+                mensajes.SetAttemptedValueIsInvalidAccessor((_, _) => "Lo que escribiste no es válido. Revísalo");
+                mensajes.SetValueMustBeANumberAccessor(_ => "Escribe solo números, sin puntos ni comas");
             });
 
             var app = builder.Build();

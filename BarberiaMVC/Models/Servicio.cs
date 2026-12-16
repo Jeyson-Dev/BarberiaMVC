@@ -7,17 +7,17 @@ namespace BarberiaMVC.Models
         
         public int Id { get; set; }
 
-        [Required(ErrorMessage = "El nombre es requerido")]
-        [MaxLength(250, ErrorMessage = "El nombre no puede exceder los 250 caracteres")]
+        [Required(ErrorMessage = "Escribe el nombre")]
+        [MaxLength(250, ErrorMessage = "El nombre es muy largo. Escribe uno más corto")]
         public string Nombre { get; set; }
 
-        [Required(ErrorMessage = "El monto es requerido")]
-        [Range(1, 99999, ErrorMessage = "El monto debe ser un valor positivo")]
+        [Required(ErrorMessage = "Escribe el precio")]
+        [Range(1, 99999, ErrorMessage = "El precio debe ser entre 1 y 99999")]
         // NUEVO: SOLO NUMEROS ENTEROS, PORQUE EN LA BARBERIA NO SE USAN DECIMALES
-        [RegularExpression(@"^\d+$", ErrorMessage = "El monto no lleva decimales")]
+        [RegularExpression(@"^\d+$", ErrorMessage = "Escribe solo números, sin puntos ni comas")]
         public decimal Monto { get; set; }
 
-        [MaxLength(1000, ErrorMessage = "La descripción no puede exceder los 1000 caracteres")]
+        [MaxLength(1000, ErrorMessage = "La descripción es muy larga. Escribe una más corta")]
         public string? Descripcion { get; set; }
     }
 }

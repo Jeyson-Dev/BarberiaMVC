@@ -62,7 +62,7 @@ namespace BarberiaMVC.Controllers
             var gastoEliminado = await _gastoService.EliminarGasto(id);
             if(!gastoEliminado)
             {
-                TempData["Error"] = "No se pudo eliminar el gasto.";
+                TempData["Error"] = "Ese gasto ya se había quitado.";
                 return RedirectToAction("Index");
             }
 

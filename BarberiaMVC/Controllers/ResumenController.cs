@@ -20,7 +20,7 @@ namespace BarberiaMVC.Controllers
 
             if (inicio > fin)
             {
-                TempData["Error"] = "La fecha inicial no puede ser mayor que la fecha final.";
+                TempData["Error"] = "Las fechas están al revés. «Desde» debe ser antes que «Hasta».";
                 return RedirectToAction(nameof(Index));
             }
 
