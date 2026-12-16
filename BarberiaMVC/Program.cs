@@ -20,6 +20,7 @@ namespace BarberiaMVC
             builder.Services.AddScoped<ServicioService>();
             builder.Services.AddScoped<VentaService>();
             builder.Services.AddScoped<GastoService>();
+            builder.Services.AddScoped<ResumenService>();
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
