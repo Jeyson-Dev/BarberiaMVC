@@ -7,6 +7,9 @@ namespace BarberiaMVC.ViewModels
         public decimal Ingresos { get; set; }
         public decimal Gastos { get; set; }
 
+        // NUEVO: LO QUE PAGARON POR ENCIMA DEL PRECIO
+        public decimal Propinas { get; set; }
+
         // SE CALCULA SOLA CADA VEZ QUE SE LEE, POR ESO NO TIENE SET
         public decimal Ganancia => Ingresos - Gastos;
     }

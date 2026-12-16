@@ -23,10 +23,16 @@ namespace BarberiaMVC.Services
                 .Where(g => g.Fecha >= inicio && g.Fecha < fin)
                 .SumAsync(g => g.Monto);
 
+            // NUEVO: SOLO CUENTA LO QUE PASO DEL PRECIO. LOS DESCUENTOS NO RESTAN PROPINA
+            var propinas = await _context.Ventas
+                .Where(v => v.Fecha >= inicio && v.Fecha < fin && v.MontoCobrado > v.MontoOriginal)
+                .SumAsync(v => v.MontoCobrado - v.MontoOriginal);
+
             return new ResumenPeriodo
             {
                 Ingresos = ingresos,
-                Gastos = gastos
+                Gastos = gastos,
+                Propinas = propinas
             };
         }
     }
