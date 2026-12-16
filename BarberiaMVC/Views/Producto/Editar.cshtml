@@ -20,7 +20,7 @@
 
         @* NUEVO: VA APARTE PORQUE NO SE PUEDE PONER UN FORMULARIO DENTRO DE OTRO. EL BOTON LO USA CON form="formEliminar" *@
         <form id="formEliminar" asp-action="Eliminar" asp-route-id="@Model.Id" method="post"
-              onsubmit="return confirm('¿Eliminar este producto?')">
+              data-confirmar="¿Eliminar @Model.Nombre de tus productos?" data-aceptar="Sí, eliminar">
         </form>
     </div>
 </div>

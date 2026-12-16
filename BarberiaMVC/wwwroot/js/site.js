@@ -1,9 +1,29 @@
+// pendiente ES EL FORMULARIO QUE ESPERA RESPUESTA. confirmado ES EL QUE YA DIJO QUE SI
+let pendiente = null;
+let confirmado = null;
+
+document.getElementById('aceptarConfirmar').addEventListener('click', () => {
+    confirmado = pendiente;
+    confirmado.requestSubmit();
+});
+
 // NUEVO: EVITA QUE UN DOBLE CLIC ENVIE EL MISMO FORMULARIO DOS VECES (DOS VENTAS EN VEZ DE UNA)
 document.addEventListener('submit', (evento) => {
-    // YA SE CANCELO: HABIA ERRORES EN LOS CAMPOS O SE RESPONDIO "CANCELAR" EN LA CONFIRMACION
+    // YA SE CANCELO PORQUE HABIA ERRORES EN LOS CAMPOS
     if (evento.defaultPrevented) return;
 
     const formulario = evento.target;
+
+    // SI EL FORMULARIO PIDE CONFIRMAR, SE DETIENE Y SE ABRE LA VENTANA CON LA PREGUNTA
+    if (formulario.dataset.confirmar && formulario !== confirmado) {
+        evento.preventDefault();
+        pendiente = formulario;
+        document.getElementById('preguntaConfirmar').textContent = formulario.dataset.confirmar;
+        document.getElementById('aceptarConfirmar').textContent = formulario.dataset.aceptar;
+        bootstrap.Modal.getOrCreateInstance('#ventanaConfirmar').show();
+        return;
+    }
+
     if (formulario.dataset.enviado) {
         evento.preventDefault();
         return;
@@ -14,6 +34,7 @@ document.addEventListener('submit', (evento) => {
 
 // AL VOLVER CON EL BOTON ATRAS, LOS FORMULARIOS SE PUEDEN USAR OTRA VEZ
 window.addEventListener('pageshow', () => {
+    confirmado = null;
     document.querySelectorAll('form[data-enviado]').forEach((f) => delete f.dataset.enviado);
 });
 

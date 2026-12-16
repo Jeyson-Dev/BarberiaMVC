@@ -72,6 +72,21 @@
         }
         @RenderBody()
     </main>
+
+    @* PREGUNTA ANTES DE BORRAR. LA USA CUALQUIER FORMULARIO QUE TENGA data-confirmar (VER site.js).
+       SE HIZO PROPIA PORQUE LA DEL NAVEGADOR DICE "localhost" Y TIENE BOTONES PEQUEÑOS *@
+    <div class="modal fade" id="ventanaConfirmar" tabindex="-1" aria-labelledby="preguntaConfirmar" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4 text-center">
+                <h2 class="titulo text-break" id="preguntaConfirmar"></h2>
+                <div class="d-grid gap-3">
+                    <button type="button" class="btn btn-quitar btn-lg py-3" id="aceptarConfirmar"></button>
+                    <button type="button" class="btn btn-outline-primary btn-lg py-3" data-bs-dismiss="modal">No, dejarlo como está</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

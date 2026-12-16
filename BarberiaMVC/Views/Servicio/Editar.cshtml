@@ -20,7 +20,7 @@
         </form>
 
         <form id="formEliminar" asp-action="Eliminar" asp-route-id="@Model.Id" method="post"
-              onsubmit="return confirm('¿Eliminar este servicio?')">
+              data-confirmar="¿Eliminar @Model.Nombre de tus servicios?" data-aceptar="Sí, eliminar">
         </form>
     </div>
 </div>
