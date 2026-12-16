@@ -24,6 +24,13 @@ namespace BarberiaMVC.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
+            // DESPUES DEL 31/12/9999 NO EXISTE OTRO DIA QUE SUMAR
+            if (fin.Value.Year > 2100)
+            {
+                TempData["Error"] = "Revisa la fecha de «Hasta».";
+                return RedirectToAction(nameof(Index));
+            }
+
             // SE SUMA UN DIA PORQUE EL SERVICIO NO INCLUYE EL FIN, Y EL ULTIMO DIA SI DEBE CONTAR
             var resumen = await _resumenService.ObtenerResumen(inicio.Value, fin.Value.AddDays(1));
 
