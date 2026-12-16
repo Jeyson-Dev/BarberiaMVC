@@ -1,0 +1,11 @@
+@{
+    var controladorActual = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+@* CAMBIA ENTRE LOS PRECIOS DE SERVICIOS Y LOS DE PRODUCTOS *@
+<div class="btn-group">
+    <a class="btn btn-lg px-4 fw-semibold @(controladorActual == "Servicio" ? "btn-primary" : "btn-outline-primary")"
+       asp-controller="Servicio" asp-action="Index">Servicios</a>
+    <a class="btn btn-lg px-4 fw-semibold @(controladorActual == "Producto" ? "btn-primary" : "btn-outline-primary")"
+       asp-controller="Producto" asp-action="Index">Productos</a>
+</div>
