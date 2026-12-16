@@ -50,7 +50,8 @@ namespace BarberiaMVC
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                // NUEVO: LA APP ABRE EN VENDER EN VEZ DE EN HOME
+                pattern: "{controller=Venta}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
             app.Run();
