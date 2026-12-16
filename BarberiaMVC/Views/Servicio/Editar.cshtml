@@ -1,0 +1,18 @@
+@model Servicio
+@{
+    ViewData["Title"] = "Editar servicio";
+}
+
+<div class="row">
+    <div class="col-lg-7">
+        <h1 class="h2 fw-bold mb-4">Editar servicio</h1>
+
+        <partial name="_Campos" model="Model" />
+
+        <div class="d-flex flex-wrap gap-3">
+            <button type="button" class="btn btn-primary btn-lg px-4">Guardar</button>
+            <a class="btn btn-outline-primary btn-lg px-4" asp-action="Index">Volver</a>
+            <button type="button" class="btn btn-outline-danger btn-lg px-4 ms-auto">Eliminar</button>
+        </div>
+    </div>
+</div>
