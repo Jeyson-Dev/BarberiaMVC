@@ -51,6 +51,17 @@ namespace BarberiaMVC.Services
             return await _context.Productos.ToListAsync();
         }
 
+        // NUEVO: DICE SI CABE OTRO PRODUCTO EN LA PANTALLA PRINCIPAL. EL MAXIMO ES 3.
+        // NO SE CUENTA EL PRODUCTO QUE SE ESTA EDITANDO: SI YA ES UNO DE LOS 3, SE PUEDE GUARDAR.
+        // AL CREAR, EL Id ES 0 Y NO COINCIDE CON NINGUNO
+        public async Task<bool> HayEspacioEnPantallaPrincipal(int productoId)
+        {
+            var ocupados = await _context.Productos
+                .CountAsync(p => p.EnPantallaPrincipal && p.Id != productoId);
+
+            return ocupados < 3;
+        }
+
         // TRAE UN SOLO PRODUCTO, O NULL SI NO EXISTE. SIRVE PARA LLENAR EL FORMULARIO DE EDITAR
         public async Task<Producto?> ObtenerProductoId(int id)
         {
