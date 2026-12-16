@@ -55,5 +55,21 @@ namespace BarberiaMVC.Controllers
 
             return RedirectToAction("Index");
         }
+
+        // REGISTRA LOS PRODUCTOS CON EL ID QUE SE LE PASE
+        // EL DECIMAL ES NULO YA QUE AL DARLE AL BOTON PASA COMO NULU Y EN EL PRODUCTO SE IGUALA AL MONTO
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RegistrarProducto(int productoId, decimal? montoCobrado)
+        {
+            var ventaRegistrada = await _venta.RegistrarVentaProducto(productoId, montoCobrado);
+            if (!ventaRegistrada)
+            {
+                TempData["Error"] = "Error al registrar la venta.";
+                return RedirectToAction("Index");
+            }
+
+            return RedirectToAction("Index");
+        }
     }
 }
