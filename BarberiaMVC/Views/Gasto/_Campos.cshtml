@@ -31,7 +31,7 @@
 
 <div class="mb-4">
     <label for="Fecha" class="form-label fs-4 fw-bold">Fecha</label>
-    <input asp-for="Fecha" type="date" class="form-control form-control-lg" />
+    <input asp-for="Fecha" type="date" max="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control form-control-lg" />
     @* NUEVO: MENSAJE DE ERROR DE LA FECHA *@
     <span asp-validation-for="Fecha" class="text-danger fs-5"></span>
 </div>

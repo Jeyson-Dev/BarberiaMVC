@@ -32,6 +32,10 @@ namespace BarberiaMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Crear(Gasto gasto)
         {
+            // UN GASTO FUTURO O DEL AÑO 0001 SIEMPRE ES UN ERROR AL ESCRIBIR LA FECHA
+            if (gasto.Fecha.Date > DateTime.Today || gasto.Fecha.Year < 2000)
+                ModelState.AddModelError(nameof(Gasto.Fecha), "Revisa la fecha: no puede ser después de hoy");
+
             if(!ModelState.IsValid)
             {
                 TempData["Error"] = "Por favor, corrija los errores en el formulario.";
