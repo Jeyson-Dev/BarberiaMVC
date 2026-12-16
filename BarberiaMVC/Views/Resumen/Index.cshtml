@@ -1,4 +1,4 @@
-@model BarberiaMVC.ViewModels.ResumenPeriodo
+@model ResumenPeriodo
 @{
     ViewData["Title"] = "Resumen";
 
@@ -12,71 +12,84 @@
     var periodos = new[]
     {
         (Nombre: "Hoy", Inicio: hoy),
-        (Nombre: "Esta semana", Inicio: inicioSemana),
-        (Nombre: "Este mes", Inicio: inicioMes)
+        (Nombre: "Semana", Inicio: inicioSemana),
+        (Nombre: "Mes", Inicio: inicioMes)
     };
+
+    // EL BOTON QUE SE PINTA. SI LAS FECHAS SE ELIGIERON A MANO, PUEDE QUE NINGUNO COINCIDA
+    var periodoActual = periodos.FirstOrDefault(p => p.Inicio == Model.Inicio && Model.Fin == hoy).Nombre;
 }
 
-<h1 class="h3 mb-4">Resumen</h1>
-
-@if (TempData["Error"] is string error)
-{
-    <div class="alert alert-danger" role="alert">@error</div>
-}
-
-<div class="d-flex flex-wrap gap-2 mb-3">
-    @foreach (var periodo in periodos)
-    {
-        <a class="btn btn-outline-primary"
-           asp-action="Index"
-           asp-route-inicio="@periodo.Inicio.ToString(formatoUrl)"
-           asp-route-fin="@hoy.ToString(formatoUrl)">@periodo.Nombre</a>
-    }
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <h1 class="h2 fw-bold mb-0">¿Cuánto gané?</h1>
+    <div class="btn-group">
+        @foreach (var periodo in periodos)
+        {
+            <a class="btn btn-lg px-4 fw-semibold @(periodo.Nombre == periodoActual ? "btn-primary" : "btn-outline-primary")"
+               asp-action="Index"
+               asp-route-inicio="@periodo.Inicio.ToString(formatoUrl)"
+               asp-route-fin="@hoy.ToString(formatoUrl)">@periodo.Nombre</a>
+        }
+    </div>
 </div>
 
 <form method="get" asp-action="Index" class="row g-3 align-items-end mb-4">
     <div class="col-sm-auto">
-        <label for="inicio" class="form-label">Desde</label>
-        <input type="date" id="inicio" name="inicio" class="form-control" required
+        <label for="inicio" class="form-label fs-5">Desde</label>
+        <input type="date" id="inicio" name="inicio" class="form-control form-control-lg" required
                value="@Model.Inicio.ToString(formatoUrl)" />
     </div>
     <div class="col-sm-auto">
-        <label for="fin" class="form-label">Hasta</label>
-        <input type="date" id="fin" name="fin" class="form-control" required
+        <label for="fin" class="form-label fs-5">Hasta</label>
+        <input type="date" id="fin" name="fin" class="form-control form-control-lg" required
                value="@Model.Fin.ToString(formatoUrl)" />
     </div>
     <div class="col-sm-auto">
-        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <button type="submit" class="btn btn-outline-primary btn-lg px-4 fw-semibold">Filtrar</button>
     </div>
 </form>
 
-<p class="text-muted">
-    Del @Model.Inicio.ToString("dd/MM/yyyy") al @Model.Fin.ToString("dd/MM/yyyy")
-</p>
-
-<div class="row g-3">
+<div class="row g-4 mb-4">
     <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6 text-muted">Ingresos</h2>
-                <p class="fs-3 mb-0">$@Model.Ingresos.ToString("N2")</p>
+        <div class="card h-100 border-0 bg-body-secondary">
+            <div class="card-body p-4 fs-4">
+                Entró
+                <strong class="d-block display-5 fw-bold">@Model.Ingresos.EnPesos()</strong>
             </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6 text-muted">Gastos</h2>
-                <p class="fs-3 mb-0">$@Model.Gastos.ToString("N2")</p>
+        <div class="card h-100 border-0 bg-body-secondary">
+            <div class="card-body p-4 fs-4">
+                Salió
+                <strong class="d-block display-5 fw-bold">@Model.Gastos.EnPesos()</strong>
             </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="h6 text-muted">Ganancia</h2>
-                <p class="fs-3 mb-0 @(Model.Ganancia < 0 ? "text-danger" : "text-success")">$@Model.Ganancia.ToString("N2")</p>
+        <div class="card h-100 border-0 text-white @(Model.Ganancia < 0 ? "bg-danger" : "bg-success")">
+            <div class="card-body p-4 fs-4">
+                @(Model.Ganancia < 0 ? "Te falta" : "Te queda")
+                <strong class="d-block display-5 fw-bold">@Math.Abs(Model.Ganancia).EnPesos()</strong>
             </div>
         </div>
     </div>
 </div>
+
+@* DATOS DE EJEMPLO: RESUMENPERIODO TODAVIA NO TRAE LAS PROPINAS NI LO VENDIDO *@
+<p class="fs-4">De lo que entró, <b>RD$100</b> fueron propina. <span class="badge text-bg-warning">Ejemplo</span></p>
+
+<h2 class="h3 fw-bold mb-3">Lo que vendiste <span class="badge text-bg-warning fs-6 align-middle">Ejemplo</span></h2>
+<table class="table align-middle fs-4">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th class="text-end">Cantidad</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>Corte</td><td class="text-end fw-bold">3</td></tr>
+        <tr><td>Cera</td><td class="text-end fw-bold">2</td></tr>
+        <tr><td>Barba</td><td class="text-end fw-bold">1</td></tr>
+    </tbody>
+</table>
