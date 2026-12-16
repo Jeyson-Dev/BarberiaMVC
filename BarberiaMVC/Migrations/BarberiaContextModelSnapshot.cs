@@ -16,7 +16,7 @@ partial class BarberiaContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214213417_AgregarLimitesDeTexto";
+    public override string LastMigrationId => "20261215084240_AjustandoGastos";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -36,7 +36,8 @@ partial class BarberiaContextModelSnapshot : ModelSnapshot
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
                 b.Property<string>("Descripcion")
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
 
                 b.Property<DateTime>("Fecha")
                     .HasColumnType("datetime2");
@@ -46,7 +47,8 @@ partial class BarberiaContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Nombre")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(250)
+                    .HasColumnType("nvarchar(250)");
 
                 b.HasKey("Id");
 
