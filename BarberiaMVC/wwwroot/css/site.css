@@ -1,38 +1,72 @@
-html {
-  font-size: 14px;
+/* BOOTSTRAP HACE EL DISEÑO. AQUI SOLO SE CAMBIAN SUS COLORES POR LOS DE LA BARBERIA */
+:root {
+  --azul: #17457f;
+  --azul-oscuro: #0f305a;
+  --cafe: #8a4b12;
+  --cafe-oscuro: #69380c;
+  --bs-primary: var(--azul);
+  --bs-primary-rgb: 23, 69, 127;
+  --bs-primary-bg-subtle: #e6eef8;
+  --bs-link-color-rgb: 23, 69, 127;
+  --bs-font-sans-serif: "Segoe UI", system-ui, sans-serif;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+.btn-primary {
+  --bs-btn-bg: var(--azul);
+  --bs-btn-border-color: var(--azul);
+  --bs-btn-hover-bg: var(--azul-oscuro);
+  --bs-btn-hover-border-color: var(--azul-oscuro);
+  --bs-btn-active-bg: var(--azul-oscuro);
+  --bs-btn-active-border-color: var(--azul-oscuro);
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.btn-outline-primary {
+  --bs-btn-color: var(--azul);
+  --bs-btn-border-color: var(--azul);
+  --bs-btn-hover-bg: var(--azul);
+  --bs-btn-hover-border-color: var(--azul);
+  --bs-btn-active-bg: var(--azul);
+  --bs-btn-active-border-color: var(--azul);
 }
 
-.navbar-light .navbar-brand:focus-visible, .navbar-light .navbar-nav .nav-link:focus-visible {
-  outline: 2px solid #212529;
-  outline-offset: 2px;
-  border-radius: 2px;
-  box-shadow: none;
+/* EL CAFE NO EXISTE EN BOOTSTRAP. DISTINGUE LOS PRODUCTOS DE LOS SERVICIOS */
+.btn-cafe {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--cafe);
+  --bs-btn-border-color: var(--cafe);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--cafe-oscuro);
+  --bs-btn-hover-border-color: var(--cafe-oscuro);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--cafe-oscuro);
+  --bs-btn-active-border-color: var(--cafe-oscuro);
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+.btn-outline-cafe {
+  --bs-btn-color: var(--cafe);
+  --bs-btn-border-color: var(--cafe);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--cafe);
+  --bs-btn-hover-border-color: var(--cafe);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--cafe-oscuro);
+  --bs-btn-active-border-color: var(--cafe-oscuro);
 }
 
-body {
-  margin-bottom: 60px;
+.border-cafe {
+  border-color: var(--cafe) !important;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.text-cafe {
+  color: var(--cafe) !important;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* LA PANTALLA ACTUAL SE MARCA EN BLANCO EN EL MENU */
+.navbar-dark .nav-link {
+  color: #fff;
+}
+
+.navbar-dark .nav-link.active {
+  background: #fff;
+  color: var(--azul);
 }
