@@ -39,5 +39,21 @@ namespace BarberiaMVC.Controllers
 
             return View(viewModel);
         }
+
+        // REGISTRA LOS SERVICIOS CON EL ID QUE SE LE PASE
+        // EL DECIMAL ES NULO YA QUE AL DARLE AL BOTON PASA COMO NULU Y EN EL SERVICIO SE IGUALA AL MONTO
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RegistrarServicio(int servicioId, decimal? montoCobrado)
+        {
+            var ventaRegistrada = await _venta.RegistrarVentaServicio(servicioId, montoCobrado);
+            if (!ventaRegistrada)
+            {
+                TempData["Error"] = "Error al registrar la venta.";
+                return RedirectToAction("Index");
+            }
+
+            return RedirectToAction("Index");
+        }
     }
 }
