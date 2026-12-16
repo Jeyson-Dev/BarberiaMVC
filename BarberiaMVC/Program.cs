@@ -47,6 +47,9 @@ namespace BarberiaMVC
                 app.UseHsts();
             }
 
+            // SI UNA PAGINA NO EXISTE O UN FORMULARIO YA VENCIO, MUESTRA LA PAGINA DE ERROR Y NO UNA EN BLANCO
+            app.UseStatusCodePagesWithReExecute("/Home/Error");
+
             app.UseHttpsRedirection();
 
             // NUEVO: MapStaticAssets SOLO CONOCE LOS ARCHIVOS QUE EXISTIAN AL COMPILAR.
