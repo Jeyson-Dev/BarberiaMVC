@@ -21,8 +21,11 @@ namespace BarberiaMVC.Services
             if (!_extensionesPermitidas.Contains(ObtenerExtension(foto)))
                 return "La foto debe ser JPG, PNG o WEBP";
 
-            if (foto.Length == 0 || foto.Length > TamanoMaximo)
+            if (foto.Length > TamanoMaximo)
                 return "La foto no puede pesar más de 5 MB";
+
+            if (!EsImagen(foto))
+                return "El archivo está dañado o no es una foto";
 
             return null;
         }
@@ -49,6 +52,21 @@ namespace BarberiaMVC.Services
 
             // GetFileName QUITA CUALQUIER CARPETA, PARA NO BORRAR NADA FUERA DE LA CARPETA DE FOTOS
             File.Delete(Path.Combine(_carpeta, Path.GetFileName(nombre)));
+        }
+
+        // CAMBIARLE EL NOMBRE A UN ARCHIVO NO LO CONVIERTE EN FOTO. LAS FOTOS DE VERDAD EMPIEZAN CON UNOS BYTES FIJOS
+        private static bool EsImagen(IFormFile foto)
+        {
+            var inicio = new byte[12];
+            using var lectura = foto.OpenReadStream();
+            if (lectura.ReadAtLeast(inicio, inicio.Length, throwOnEndOfStream: false) < inicio.Length)
+                return false;
+
+            var esJpg = inicio.AsSpan().StartsWith(new byte[] { 0xFF, 0xD8, 0xFF });
+            var esPng = inicio.AsSpan().StartsWith(new byte[] { 0x89, 0x50, 0x4E, 0x47 });
+            var esWebp = inicio.AsSpan().StartsWith("RIFF"u8) && inicio.AsSpan(8).SequenceEqual("WEBP"u8);
+
+            return esJpg || esPng || esWebp;
         }
 
         private static string ObtenerExtension(IFormFile foto) => Path.GetExtension(foto.FileName).ToLowerInvariant();
