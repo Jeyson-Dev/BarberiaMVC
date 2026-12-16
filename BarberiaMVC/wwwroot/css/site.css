@@ -89,6 +89,7 @@
   color: var(--cafe-oscuro);
   text-align: center;
   line-height: 1.1;
+  object-fit: cover; /* LA FOTO LLENA EL CUADRO SIN DEFORMARSE */
 }
 
 .foto-chica {

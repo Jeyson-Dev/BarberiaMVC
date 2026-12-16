@@ -34,7 +34,16 @@ else
             @foreach (var item in Model)
             {
                 <tr>
-                    <td><div class="foto foto-chica">Sin foto</div></td>
+                    <td>
+                        @if (string.IsNullOrEmpty(item.Imagen))
+                        {
+                            <div class="foto foto-chica">Sin foto</div>
+                        }
+                        else
+                        {
+                            <img src="~/img/productos/@item.Imagen" class="foto foto-chica" alt="Foto de @item.Nombre" />
+                        }
+                    </td>
                     <td class="text-break fw-semibold">
                         @item.Nombre
                         @if (item.EnPantallaPrincipal)
