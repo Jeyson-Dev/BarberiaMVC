@@ -11,6 +11,7 @@ namespace BarberiaMVC.Models
         public string Nombre { get; set; }
         public DateTime Fecha { get; set; }
 
+        [MaxLength(1000, ErrorMessage = "La descripción no puede exceder los 1000 caracteres")]
         public string? Descripcion { get; set; }
 
         [Required(ErrorMessage = "El monto es requerido")]
