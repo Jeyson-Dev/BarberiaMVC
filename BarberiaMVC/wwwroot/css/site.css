@@ -102,3 +102,8 @@
   height: 200px;
   font-size: 20px;
 }
+
+.form-check-input:checked {
+  background-color: var(--azul);
+  border-color: var(--azul);
+}
