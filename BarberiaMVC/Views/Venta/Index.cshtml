@@ -27,6 +27,8 @@
                         </button>
                         <button type="button" class="btn btn-light w-100 rounded-0 py-3 fs-4 fw-semibold text-primary"
                                 data-bs-toggle="modal" data-bs-target="#ventanaMonto"
+                                data-url="@Url.Action("RegistrarServicio")" data-campo="servicioId" data-id="@servicio.Id"
+                                data-nombre="@servicio.Nombre" data-precio="@servicio.Monto.EnPesos()"
                                 aria-label="Cobrar otro monto por @servicio.Nombre">Otro monto</button>
                     </div>
                 </div>
@@ -50,6 +52,8 @@
                         </button>
                         <button type="button" class="btn btn-light w-100 rounded-0 py-2 fs-5 fw-semibold text-cafe"
                                 data-bs-toggle="modal" data-bs-target="#ventanaMonto"
+                                data-url="@Url.Action("RegistrarProducto")" data-campo="productoId" data-id="@producto.Id"
+                                data-nombre="@producto.Nombre" data-precio="@producto.Monto.EnPesos()"
                                 aria-label="Cobrar otro monto por @producto.Nombre">Otro monto</button>
                     </div>
                 </div>
@@ -107,27 +111,29 @@
 <form id="cobrarServicio" asp-action="RegistrarServicio" method="post"></form>
 <form id="cobrarProducto" asp-action="RegistrarProducto" method="post"></form>
 
-@* VENTANITA DE "OTRO MONTO". POR AHORA SOLO ES EL DISEÑO: EL NOMBRE Y EL PRECIO SON DE EJEMPLO *@
+@* NUEVO: UNA SOLA VENTANITA DE "OTRO MONTO" PARA TODOS. wwwroot/js/vender.js LA LLENA SEGUN EL BOTON QUE SE TOCO *@
 <div class="modal fade" id="ventanaMonto" tabindex="-1" aria-labelledby="ventanaNombre" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
+        <form method="post" asp-antiforgery="true" class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title h2" id="ventanaNombre">Corte</h2>
+                <h2 class="modal-title h2 text-break" id="ventanaNombre"></h2>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
             <div class="modal-body fs-4">
-                <p>Precio normal: RD$400</p>
+                <p>Precio normal: <span id="ventanaPrecio"></span></p>
+                <input type="hidden" id="ventanaId" />
                 <label for="montoCobrado" class="form-label fw-bold">¿Cuánto te pagaron?</label>
                 <div class="input-group input-group-lg">
                     <span class="input-group-text">RD$</span>
-                    <input type="number" id="montoCobrado" class="form-control" />
+                    <input type="number" id="montoCobrado" name="montoCobrado" class="form-control"
+                           min="0" max="99999" step="1" required autocomplete="off" />
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline-primary btn-lg" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary btn-lg">Guardar venta</button>
+                <button type="submit" class="btn btn-primary btn-lg">Guardar venta</button>
             </div>
-        </div>
+        </form>
     </div>
 </div>
 
@@ -149,6 +155,8 @@
                         </div>
                         <button type="button" class="btn btn-outline-cafe btn-lg"
                                 data-bs-toggle="modal" data-bs-target="#ventanaMonto"
+                                data-url="@Url.Action("RegistrarProducto")" data-campo="productoId" data-id="@producto.Id"
+                                data-nombre="@producto.Nombre" data-precio="@producto.Monto.EnPesos()"
                                 aria-label="Cobrar otro monto por @producto.Nombre">Otro monto</button>
                         <button type="submit" form="cobrarProducto" name="productoId" value="@producto.Id"
                                 class="btn btn-cafe btn-lg px-4" aria-label="Cobrar @producto.Nombre">Cobrar</button>
@@ -158,3 +166,7 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="~/js/vender.js" asp-append-version="true"></script>
+}
