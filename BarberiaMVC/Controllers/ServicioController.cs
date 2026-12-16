@@ -31,6 +31,9 @@ namespace BarberiaMVC.Controllers
             if (!ModelState.IsValid)
                 return View(servicio);
 
+            // EL Id LO PONE LA BASE DE DATOS. SI LLEGA UNO EN EL FORMULARIO, SE IGNORA
+            servicio.Id = 0;
+
             await _servicioService.AgregarServicio(servicio);
             return RedirectToAction(nameof(Index));
         }
