@@ -52,7 +52,11 @@
                             <td class="text-nowrap fs-5">@gasto.Fecha.ToString("d MMM", espanol)</td>
                             <td class="text-end fw-bold text-nowrap">@gasto.Monto.EnPesos()</td>
                             <td class="text-end">
-                                <button type="button" class="btn btn-link link-danger fs-5 fw-semibold p-0" aria-label="Quitar @gasto.Nombre">Quitar</button>
+                                @* NUEVO: CADA FILA TIENE SU FORMULARIO CON EL Id DE ESE GASTO *@
+                                <form asp-action="Eliminar" asp-route-id="@gasto.Id" method="post"
+                                      onsubmit="return confirm('¿Quitar este gasto?')">
+                                    <button type="submit" class="btn btn-link link-danger fs-5 fw-semibold p-0" aria-label="Quitar @gasto.Nombre">Quitar</button>
+                                </form>
                             </td>
                         </tr>
                     }
