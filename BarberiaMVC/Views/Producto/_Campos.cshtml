@@ -10,26 +10,34 @@
     <div class="col-md-8">
         <div class="mb-4">
             <label for="Nombre" class="form-label fs-4 fw-bold">Nombre</label>
-            <input type="text" id="Nombre" class="form-control form-control-lg" maxlength="250" value="@Model?.Nombre" />
+            <input asp-for="Nombre" class="form-control form-control-lg" />
+            @* NUEVO: AQUI SALE EL MENSAJE DE ERROR DE NOMBRE. EL TEXTO VIENE DEL MODELO, DE [Required] Y [MaxLength] *@
+            <span asp-validation-for="Nombre" class="text-danger fs-5"></span>
         </div>
 
         <div class="mb-4">
             <label for="Monto" class="form-label fs-4 fw-bold">Precio</label>
             <div class="input-group input-group-lg">
                 <span class="input-group-text">RD$</span>
-                <input type="number" id="Monto" class="form-control" min="1" max="99999" value="@Model?.Monto.ToString("0")" />
+                <input asp-for="Monto" type="number" class="form-control" min="1" max="99999" value="@Model?.Monto.ToString("0")" />
             </div>
+            @* NUEVO: VA FUERA DEL input-group PARA QUE EL ERROR SALGA DEBAJO Y NO AL LADO *@
+            <span asp-validation-for="Monto" class="text-danger fs-5"></span>
         </div>
 
         <div class="mb-4">
             <label for="Descripcion" class="form-label fs-4 fw-bold">Descripción <span class="fw-normal text-muted">(opcional)</span></label>
-            <textarea id="Descripcion" class="form-control form-control-lg" rows="2" maxlength="1000">@Model?.Descripcion</textarea>
+            <textarea asp-for="Descripcion" class="form-control form-control-lg" rows="2"></textarea>
+            @* NUEVO: MENSAJE DE ERROR DE LA DESCRIPCION *@
+            <span asp-validation-for="Descripcion" class="text-danger fs-5"></span>
         </div>
 
         <div class="form-check form-switch fs-4 mb-4">
-            <input type="checkbox" role="switch" id="EnPantallaPrincipal" class="form-check-input" checked="@(Model?.EnPantallaPrincipal == true)" />
+            @* NUEVO: asp-for LO MARCA SOLO SI EL PRODUCTO YA ESTA EN LA PANTALLA PRINCIPAL *@
+            <input asp-for="EnPantallaPrincipal" type="checkbox" role="switch" class="form-check-input" />
             <label for="EnPantallaPrincipal" class="form-check-label fw-bold">Mostrar en Vender</label>
             <small class="d-block text-muted fs-5">Solo caben 3 productos. Los demás salen en «Más productos».</small>
+            <span asp-validation-for="EnPantallaPrincipal" class="text-danger fs-5"></span>
         </div>
     </div>
 </div>
