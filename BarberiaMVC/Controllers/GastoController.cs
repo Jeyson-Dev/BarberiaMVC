@@ -41,5 +41,19 @@ namespace BarberiaMVC.Controllers
             await _gastoService.AgregarGasto(gasto);
             return RedirectToAction("Index");
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Eliminar(int id)
+        {
+            var gastoEliminado = await _gastoService.EliminarGasto(id);
+            if(!gastoEliminado)
+            {
+                TempData["Error"] = "No se pudo eliminar el gasto.";
+                return RedirectToAction("Index");
+            }
+
+            return RedirectToAction("Index");
+        }
     }
 }
