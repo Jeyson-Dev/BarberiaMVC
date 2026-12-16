@@ -1,0 +1,87 @@
+@using System.Globalization
+@model ResumenGastosViewModel
+@{
+    ViewData["Title"] = "Gastos";
+
+    var espanol = CultureInfo.GetCultureInfo("es");
+    var mesActual = DateTime.Today.ToString("MMMM", espanol);
+    var gastosComunes = new[] { "Luz", "Agua", "Alquiler", "Provisiones" };
+}
+
+<div class="row g-5">
+    <section class="col-lg-5">
+        <h1 class="h3 fw-bold mb-3">Anotar un gasto</h1>
+
+        <div class="mb-4">
+            <label for="Nombre" class="form-label fs-4 fw-bold">¿En qué gastaste?</label>
+            <input type="text" id="Nombre" class="form-control form-control-lg" maxlength="250" />
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                @foreach (var gasto in gastosComunes)
+                {
+                    <button type="button" class="btn btn-outline-primary btn-lg rounded-pill">@gasto</button>
+                }
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label for="Monto" class="form-label fs-4 fw-bold">¿Cuánto?</label>
+            <div class="input-group input-group-lg">
+                <span class="input-group-text">RD$</span>
+                <input type="number" id="Monto" class="form-control" min="1" max="99999" />
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label for="Fecha" class="form-label fs-4 fw-bold">Fecha</label>
+            <input type="date" id="Fecha" class="form-control form-control-lg" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+        </div>
+
+        <div class="mb-4">
+            <label for="Descripcion" class="form-label fs-4 fw-bold">Detalle <span class="fw-normal text-muted">(opcional)</span></label>
+            <input type="text" id="Descripcion" class="form-control form-control-lg" maxlength="1000" />
+        </div>
+
+        <button type="button" class="btn btn-primary btn-lg w-100 py-3 fs-4 fw-semibold">Guardar gasto</button>
+    </section>
+
+    <section class="col-lg-7">
+        <div class="card border-0 bg-primary-subtle mb-4">
+            <div class="card-body p-4 fs-4">
+                Gastos de @mesActual
+                <strong class="d-block display-4 fw-bold">@Model.TotalGastosMes.EnPesos()</strong>
+            </div>
+        </div>
+
+        <h2 class="h3 fw-bold mb-3">Este mes</h2>
+        @if (Model.ListaGastosMes.Count == 0)
+        {
+            <p class="text-muted fs-4">Todavía no hay gastos este mes.</p>
+        }
+        else
+        {
+            <table class="table align-middle fs-4">
+                <thead>
+                    <tr>
+                        <th>Gasto</th>
+                        <th>Fecha</th>
+                        <th class="text-end">Monto</th>
+                        <th><span class="visually-hidden">Quitar</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var gasto in Model.ListaGastosMes)
+                    {
+                        <tr>
+                            <td class="text-break">@gasto.Nombre<small class="d-block text-muted fs-5">@gasto.Descripcion</small></td>
+                            <td class="text-nowrap fs-5">@gasto.Fecha.ToString("d MMM", espanol)</td>
+                            <td class="text-end fw-bold text-nowrap">@gasto.Monto.EnPesos()</td>
+                            <td class="text-end">
+                                <button type="button" class="btn btn-link link-danger fs-5 fw-semibold p-0" aria-label="Quitar @gasto.Nombre">Quitar</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+</div>
