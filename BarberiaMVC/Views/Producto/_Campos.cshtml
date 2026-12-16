@@ -46,7 +46,7 @@
             @* NUEVO: asp-for LO MARCA SOLO SI EL PRODUCTO YA ESTA EN LA PANTALLA PRINCIPAL *@
             <input asp-for="EnPantallaPrincipal" type="checkbox" role="switch" class="form-check-input" />
             <label for="EnPantallaPrincipal" class="form-check-label fw-bold">Ponerlo en la pantalla Vender</label>
-            <small class="d-block text-muted fs-5">Caben 3 productos. Los demás se venden tocando «Más productos».</small>
+            <small class="d-block text-muted fs-5">Caben @BarberiaMVC.Services.ProductoService.MaximoEnPantalla productos. Los demás se venden tocando «Más productos».</small>
             <span asp-validation-for="EnPantallaPrincipal" class="text-danger fs-5"></span>
         </div>
     </div>

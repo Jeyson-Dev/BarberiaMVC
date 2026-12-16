@@ -6,6 +6,9 @@ namespace BarberiaMVC.Services
 {
     public class ProductoService
     {
+        // CUANTOS PRODUCTOS CABEN EN LA PANTALLA VENDER. PARA CAMBIARLO, SOLO SE TOCA ESTE NUMERO
+        public const int MaximoEnPantalla = 6;
+
         private readonly BarberiaContext _context;
 
         public ProductoService(BarberiaContext context)
@@ -51,15 +54,15 @@ namespace BarberiaMVC.Services
             return await _context.Productos.ToListAsync();
         }
 
-        // NUEVO: DICE SI CABE OTRO PRODUCTO EN LA PANTALLA PRINCIPAL. EL MAXIMO ES 3.
-        // NO SE CUENTA EL PRODUCTO QUE SE ESTA EDITANDO: SI YA ES UNO DE LOS 3, SE PUEDE GUARDAR.
+        // NUEVO: DICE SI CABE OTRO PRODUCTO EN LA PANTALLA PRINCIPAL. EL MAXIMO ES MaximoEnPantalla.
+        // NO SE CUENTA EL PRODUCTO QUE SE ESTA EDITANDO: SI YA ES UNO DE ELLOS, SE PUEDE GUARDAR.
         // AL CREAR, EL Id ES 0 Y NO COINCIDE CON NINGUNO
         public async Task<bool> HayEspacioEnPantallaPrincipal(int productoId)
         {
             var ocupados = await _context.Productos
                 .CountAsync(p => p.EnPantallaPrincipal && p.Id != productoId);
 
-            return ocupados < 3;
+            return ocupados < MaximoEnPantalla;
         }
 
         // TRAE UN SOLO PRODUCTO, O NULL SI NO EXISTE. SIRVE PARA LLENAR EL FORMULARIO DE EDITAR

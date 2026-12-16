@@ -109,7 +109,7 @@ namespace BarberiaMVC.Controllers
         private async Task ValidarReglas(Producto producto, IFormFile? foto)
         {
             if (producto.EnPantallaPrincipal && !await _productoService.HayEspacioEnPantallaPrincipal(producto.Id))
-                ModelState.AddModelError(nameof(Producto.EnPantallaPrincipal), "Ya hay 3 productos en la pantalla Vender. Para poner este, primero apaga este botón en uno de los otros");
+                ModelState.AddModelError(nameof(Producto.EnPantallaPrincipal), $"Ya hay {ProductoService.MaximoEnPantalla} productos en la pantalla Vender. Para poner este, primero apaga este botón en uno de los otros");
 
             if (foto != null && _fotoService.Validar(foto) is string errorFoto)
                 ModelState.AddModelError("foto", errorFoto);

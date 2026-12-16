@@ -27,8 +27,8 @@ namespace BarberiaMVC.Controllers
             var servicios = await _servicio.ListarServicios();
             var productos = await _producto.ListarProductos();
 
-            // LOS ELEGIDOS VAN EN LA PANTALLA PRINCIPAL, MAXIMO 3. TODOS LOS DEMAS VAN EN LA LISTA DE MAS PRODUCTOS
-            var principales = productos.Where(p => p.EnPantallaPrincipal).Take(3).ToList();
+            // LOS ELEGIDOS VAN EN LA PANTALLA PRINCIPAL, HASTA EL MAXIMO. TODOS LOS DEMAS VAN EN EL CATALOGO DE MAS PRODUCTOS
+            var principales = productos.Where(p => p.EnPantallaPrincipal).Take(ProductoService.MaximoEnPantalla).ToList();
             var otrosProductos = productos.Except(principales).ToList();
 
             // CREAMOS EL VIEWMODEL PARA PASARSELO COMO MODEL A LA VISTA
