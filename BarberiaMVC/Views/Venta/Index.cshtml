@@ -98,3 +98,27 @@
         }
     </section>
 </div>
+
+@* VENTANITA DE "OTRO MONTO". POR AHORA SOLO ES EL DISEÑO: EL NOMBRE Y EL PRECIO SON DE EJEMPLO *@
+<div class="modal fade" id="ventanaMonto" tabindex="-1" aria-labelledby="ventanaNombre" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h2" id="ventanaNombre">Corte</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body fs-4">
+                <p>Precio normal: RD$400</p>
+                <label for="montoCobrado" class="form-label fw-bold">¿Cuánto te pagaron?</label>
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text">RD$</span>
+                    <input type="number" id="montoCobrado" class="form-control" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-primary btn-lg" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary btn-lg">Guardar venta</button>
+            </div>
+        </div>
+    </div>
+</div>
