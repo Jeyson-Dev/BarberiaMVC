@@ -16,7 +16,9 @@ namespace BarberiaMVC.Services
         public async Task<bool> RegistrarVentaServicio(int servicioId, decimal? montoCobrado)
         {
             // NO SE PERMITE COBRAR UN MONTO NEGATIVO. EL 0 SI, POR SI SE REGALA
-            if (montoCobrado < 0 || montoCobrado > decimal.MaxValue)
+            // NUEVO: TAMPOCO MAS DE 99999 NI CON DECIMALES. % 1 ES LO QUE SOBRA DESPUES DEL PUNTO
+            // SE USA > 0 Y NO != 0 PORQUE CON NULL (PRECIO NORMAL) != DA TRUE Y RECHAZARIA LA VENTA
+            if (montoCobrado < 0 || montoCobrado > 99999 || montoCobrado % 1 > 0)
                 return false;
 
             var servicioExistente = await _context.Servicios.FindAsync(servicioId);
@@ -45,7 +47,9 @@ namespace BarberiaMVC.Services
         public async Task<bool> RegistrarVentaProducto(int productoId, decimal? montoCobrado)
         {
             // NO SE PERMITE COBRAR UN MONTO NEGATIVO. EL 0 SI, POR SI SE REGALA
-            if (montoCobrado < 0 || montoCobrado > decimal.MaxValue)
+            // NUEVO: TAMPOCO MAS DE 99999 NI CON DECIMALES. % 1 ES LO QUE SOBRA DESPUES DEL PUNTO
+            // SE USA > 0 Y NO != 0 PORQUE CON NULL (PRECIO NORMAL) != DA TRUE Y RECHAZARIA LA VENTA
+            if (montoCobrado < 0 || montoCobrado > 99999 || montoCobrado % 1 > 0)
                 return false;
 
             var productoExistente = await _context.Productos.FindAsync(productoId);
