@@ -28,11 +28,20 @@ namespace BarberiaMVC.Services
                 .Where(v => v.Fecha >= inicio && v.Fecha < fin && v.MontoCobrado > v.MontoOriginal)
                 .SumAsync(v => v.MontoCobrado - v.MontoOriginal);
 
+            // NUEVO: GroupBy JUNTA LAS VENTAS CON EL MISMO NOMBRE Y Count CUENTA CUANTAS HAY EN CADA GRUPO
+            var vendidos = await _context.Ventas
+                .Where(v => v.Fecha >= inicio && v.Fecha < fin)
+                .GroupBy(v => v.Nombre)
+                .Select(grupo => new CantidadVendida { Nombre = grupo.Key, Cantidad = grupo.Count() })
+                .OrderByDescending(v => v.Cantidad)
+                .ToListAsync();
+
             return new ResumenPeriodo
             {
                 Ingresos = ingresos,
                 Gastos = gastos,
-                Propinas = propinas
+                Propinas = propinas,
+                Vendidos = vendidos
             };
         }
     }
