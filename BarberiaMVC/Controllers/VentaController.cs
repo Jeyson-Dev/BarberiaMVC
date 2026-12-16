@@ -51,6 +51,13 @@ namespace BarberiaMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RegistrarServicio(int servicioId, decimal? montoCobrado)
         {
+            // NUEVO: SI EL MONTO NO SE PUDO LEER LLEGA COMO NULL, Y SIN ESTO SE COBRARIA EL PRECIO NORMAL POR ERROR
+            if (!ModelState.IsValid)
+            {
+                TempData["Error"] = "El monto no es válido.";
+                return RedirectToAction("Index");
+            }
+
             var ventaRegistrada = await _venta.RegistrarVentaServicio(servicioId, montoCobrado);
             if (!ventaRegistrada)
             {
@@ -67,6 +74,13 @@ namespace BarberiaMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RegistrarProducto(int productoId, decimal? montoCobrado)
         {
+            // NUEVO: SI EL MONTO NO SE PUDO LEER LLEGA COMO NULL, Y SIN ESTO SE COBRARIA EL PRECIO NORMAL POR ERROR
+            if (!ModelState.IsValid)
+            {
+                TempData["Error"] = "El monto no es válido.";
+                return RedirectToAction("Index");
+            }
+
             var ventaRegistrada = await _venta.RegistrarVentaProducto(productoId, montoCobrado);
             if (!ventaRegistrada)
             {
