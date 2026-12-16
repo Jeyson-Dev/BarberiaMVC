@@ -122,3 +122,30 @@
         </div>
     </div>
 </div>
+
+@* LISTA CON LOS PRODUCTOS QUE NO CABEN EN LA PANTALLA PRINCIPAL *@
+<div class="modal fade" id="ventanaProductos" tabindex="-1" aria-labelledby="tituloProductos" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h2" id="tituloProductos">Más productos</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <ul class="modal-body list-group list-group-flush p-0 fs-4">
+                @foreach (var producto in Model.OtrosProductos)
+                {
+                    <li class="list-group-item d-flex flex-wrap align-items-center gap-3 px-4 py-3">
+                        <div class="flex-grow-1 text-break">
+                            <b>@producto.Nombre</b>
+                            <span class="d-block text-muted">@producto.Monto.EnPesos()</span>
+                        </div>
+                        <button type="button" class="btn btn-outline-cafe btn-lg"
+                                data-bs-toggle="modal" data-bs-target="#ventanaMonto"
+                                aria-label="Cobrar otro monto por @producto.Nombre">Otro monto</button>
+                        <button type="button" class="btn btn-cafe btn-lg px-4" aria-label="Cobrar @producto.Nombre">Cobrar</button>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
