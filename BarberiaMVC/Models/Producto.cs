@@ -17,5 +17,6 @@ namespace BarberiaMVC.Models
         [Required(ErrorMessage = "El monto es requerido")]
         [Range(1, 99999, ErrorMessage = "El monto debe ser un valor positivo")]
         public decimal Monto { get; set; }
+        public bool EnPantallaPrincipal { get; set; }
     }
 }
