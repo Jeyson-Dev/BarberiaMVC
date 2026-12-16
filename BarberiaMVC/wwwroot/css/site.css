@@ -85,8 +85,24 @@
 
 /* LA FRANJA DEL POSTE DE BARBERIA */
 .poste {
-  height: 5px;
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+}
+
+/* EL DIBUJO SE REPITE CADA 61.79px. SE DESLIZA JUSTO ESO Y VUELVE A EMPEZAR, ASI NO SE NOTA EL SALTO.
+   EMPIEZA 62px ANTES DEL BORDE PARA QUE NO QUEDE UN HUECO AL MOVERSE.
+   PARA CAMBIAR LA VELOCIDAD, SE CAMBIAN LOS 4s: MAS SEGUNDOS, MAS LENTA */
+.poste::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -62px;
+  animation: poste 4s linear infinite;
   background: repeating-linear-gradient(115deg, #fff 0 14px, var(--rojo) 14px 28px, #fff 28px 42px, var(--azul) 42px 56px);
+}
+
+@keyframes poste {
+  to { transform: translateX(61.79px); }
 }
 
 /* ---------- PIEZAS COMUNES ---------- */
@@ -437,6 +453,10 @@
 
 /* HAY PERSONAS A LAS QUE EL MOVIMIENTO LES MAREA Y LO DESACTIVAN EN WINDOWS */
 @media (prefers-reduced-motion: reduce) {
+  .poste::before {
+    animation: none;
+  }
+
   .tarjeta {
     transition: none;
   }
