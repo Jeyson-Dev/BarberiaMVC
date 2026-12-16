@@ -7,10 +7,12 @@ namespace BarberiaMVC.Controllers
     public class ProductoController : Controller
     {
         private readonly ProductoService _productoService;
+        private readonly FotoService _fotoService;
 
-        public ProductoController(ProductoService productoService)
+        public ProductoController(ProductoService productoService, FotoService fotoService)
         {
             _productoService = productoService;
+            _fotoService = fotoService;
         }
 
         public async Task<IActionResult> Index()
@@ -26,11 +28,17 @@ namespace BarberiaMVC.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Crear(Producto producto)
+        public async Task<IActionResult> Crear(Producto producto, IFormFile? foto)
         {
-            await ValidarReglas(producto);
+            // NUEVO: EL NOMBRE DE LA IMAGEN LO PONE EL SERVIDOR, NUNCA EL FORMULARIO
+            producto.Imagen = null;
+
+            await ValidarReglas(producto, foto);
             if (!ModelState.IsValid)
                 return View(producto);
+
+            if (foto != null)
+                producto.Imagen = await _fotoService.Guardar(foto);
 
             await _productoService.AgregarProducto(producto);
             return RedirectToAction(nameof(Index));
@@ -47,15 +55,30 @@ namespace BarberiaMVC.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Editar(Producto producto)
+        public async Task<IActionResult> Editar(Producto producto, IFormFile? foto)
         {
-            await ValidarReglas(producto);
+            var productoActual = await _productoService.ObtenerProductoId(producto.Id);
+            if (productoActual == null)
+                return NotFound();
+
+            // NUEVO: SE CONSERVA LA FOTO QUE YA TENIA. SOLO CAMBIA SI SE SUBE OTRA
+            var fotoAnterior = productoActual.Imagen;
+            producto.Imagen = fotoAnterior;
+
+            await ValidarReglas(producto, foto);
             if (!ModelState.IsValid)
                 return View(producto);
+
+            if (foto != null)
+                producto.Imagen = await _fotoService.Guardar(foto);
 
             var editado = await _productoService.ActualizarProducto(producto);
             if (!editado)
                 return NotFound();
+
+            // LA FOTO VIEJA SE BORRA AL FINAL, CUANDO EL CAMBIO YA SE GUARDO
+            if (foto != null)
+                _fotoService.Borrar(fotoAnterior);
 
             return RedirectToAction(nameof(Index));
         }
@@ -64,19 +87,26 @@ namespace BarberiaMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Eliminar(int id)
         {
+            var producto = await _productoService.ObtenerProductoId(id);
             var eliminado = await _productoService.EliminarProducto(id);
             if (!eliminado)
                 return NotFound();
+
+            // NUEVO: SIN EL PRODUCTO, SU FOTO YA NO SIRVE
+            _fotoService.Borrar(producto?.Imagen);
 
             return RedirectToAction(nameof(Index));
         }
 
         // NUEVO: REGLAS QUE NO SE PUEDEN ESCRIBIR COMO [Required] EN EL MODELO.
         // AddModelError HACE QUE ModelState DEJE DE SER VALIDO Y QUE EL MENSAJE SALGA EN LA VISTA
-        private async Task ValidarReglas(Producto producto)
+        private async Task ValidarReglas(Producto producto, IFormFile? foto)
         {
             if (producto.EnPantallaPrincipal && !await _productoService.HayEspacioEnPantallaPrincipal(producto.Id))
                 ModelState.AddModelError(nameof(Producto.EnPantallaPrincipal), "Ya hay 3 productos en Vender. Quita uno primero.");
+
+            if (foto != null && _fotoService.Validar(foto) is string errorFoto)
+                ModelState.AddModelError("foto", errorFoto);
         }
     }
 }
