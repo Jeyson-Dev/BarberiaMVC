@@ -82,6 +82,7 @@ namespace BarberiaMVC.Services
 
             return await _context.Ventas
                 .Where(v => v.Fecha >= fechaInicio && v.Fecha < fechaFin)
+                .OrderByDescending(v => v.Fecha) // NUEVO: LA VENTA MAS RECIENTE SALE ARRIBA
                 .ToListAsync();
         }
 
