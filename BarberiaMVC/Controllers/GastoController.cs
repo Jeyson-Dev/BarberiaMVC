@@ -27,5 +27,19 @@ namespace BarberiaMVC.Controllers
 
             return View(viewModel);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Crear(Gasto gasto)
+        {
+            if(!ModelState.IsValid)
+            {
+                TempData["Error"] = "Por favor, corrija los errores en el formulario.";
+                return RedirectToAction("Index");
+            }
+
+            await _gastoService.AgregarGasto(gasto);
+            return RedirectToAction("Index");
+        }
     }
 }
