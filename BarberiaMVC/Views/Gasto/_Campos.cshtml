@@ -12,7 +12,8 @@
     <div class="d-flex flex-wrap gap-2 mt-3">
         @foreach (var gasto in gastosComunes)
         {
-            <button type="button" class="btn btn-outline-primary btn-lg rounded-pill">@gasto</button>
+            @* NUEVO: wwwroot/js/gastos.js COPIA data-gasto EN EL CAMPO NOMBRE *@
+            <button type="button" class="btn btn-outline-primary btn-lg rounded-pill" data-gasto="@gasto">@gasto</button>
         }
     </div>
 </div>
