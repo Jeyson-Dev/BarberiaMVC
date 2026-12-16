@@ -27,6 +27,10 @@ namespace BarberiaMVC.Controllers
             var servicios = await _servicio.ListarServicios();
             var productos = await _producto.ListarProductos();
 
+            // LOS ELEGIDOS VAN EN LA PANTALLA PRINCIPAL, MAXIMO 3. TODOS LOS DEMAS VAN EN LA LISTA DE MAS PRODUCTOS
+            var principales = productos.Where(p => p.EnPantallaPrincipal).Take(3).ToList();
+            var otrosProductos = productos.Except(principales).ToList();
+
             // CREAMOS EL VIEWMODEL PARA PASARSELO COMO MODEL A LA VISTA
             var viewModel = new ResumenVentasViewModel
             {
@@ -34,7 +38,8 @@ namespace BarberiaMVC.Controllers
                 TotalVentas = totalVentas,
                 CantidadServicios = cantidadServicios,
                 Servicios = servicios,
-                Productos = productos
+                Productos = principales,
+                OtrosProductos = otrosProductos
             };
 
             return View(viewModel);
