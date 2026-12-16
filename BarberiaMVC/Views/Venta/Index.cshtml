@@ -93,8 +93,13 @@
                 <tbody>
                     @foreach (var venta in Model.Ventas)
                     {
+                        // NUEVO: POSITIVA SI PAGO DE MAS (PROPINA), NEGATIVA SI PAGO DE MENOS (DESCUENTO)
+                        var diferencia = venta.MontoCobrado - venta.MontoOriginal;
+                        var detalle = diferencia > 0 ? $", propina de {diferencia.EnPesos()}"
+                            : diferencia < 0 ? $", descuento de {Math.Abs(diferencia).EnPesos()}"
+                            : "";
                         <tr>
-                            <td class="text-break">@venta.Nombre<small class="d-block text-muted fs-5">@venta.Fecha.ToString("HH:mm")</small></td>
+                            <td class="text-break">@venta.Nombre<small class="d-block text-muted fs-5">@venta.Fecha.ToString("HH:mm")@detalle</small></td>
                             <td class="text-end fw-bold">@venta.MontoCobrado.EnPesos()</td>
                             <td class="text-end">
                                 @* NUEVO: asp-route-ventaId PORQUE EL PARAMETRO DEL CONTROLLER SE LLAMA ventaId *@
