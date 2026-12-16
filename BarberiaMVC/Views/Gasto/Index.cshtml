@@ -5,43 +5,19 @@
 
     var espanol = CultureInfo.GetCultureInfo("es");
     var mesActual = DateTime.Today.ToString("MMMM", espanol);
-    var gastosComunes = new[] { "Luz", "Agua", "Alquiler", "Provisiones" };
 }
 
 <div class="row g-5">
     <section class="col-lg-5">
         <h1 class="h3 fw-bold mb-3">Anotar un gasto</h1>
 
-        <div class="mb-4">
-            <label for="Nombre" class="form-label fs-4 fw-bold">¿En qué gastaste?</label>
-            <input type="text" id="Nombre" class="form-control form-control-lg" maxlength="250" />
-            <div class="d-flex flex-wrap gap-2 mt-3">
-                @foreach (var gasto in gastosComunes)
-                {
-                    <button type="button" class="btn btn-outline-primary btn-lg rounded-pill">@gasto</button>
-                }
-            </div>
-        </div>
+        @* NUEVO: LOS CAMPOS ESTAN EN Gasto/_Campos.cshtml. EL MODELO DE ESTA PAGINA ES ResumenGastosViewModel,
+           QUE NO TIENE Nombre NI Monto, POR ESO SE LE PASA UN Gasto NUEVO CON LA FECHA DE HOY *@
+        <form asp-action="Crear" method="post">
+            <partial name="_Campos" model="new Gasto { Fecha = DateTime.Today }" />
 
-        <div class="mb-4">
-            <label for="Monto" class="form-label fs-4 fw-bold">¿Cuánto?</label>
-            <div class="input-group input-group-lg">
-                <span class="input-group-text">RD$</span>
-                <input type="number" id="Monto" class="form-control" min="1" max="99999" />
-            </div>
-        </div>
-
-        <div class="mb-4">
-            <label for="Fecha" class="form-label fs-4 fw-bold">Fecha</label>
-            <input type="date" id="Fecha" class="form-control form-control-lg" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
-        </div>
-
-        <div class="mb-4">
-            <label for="Descripcion" class="form-label fs-4 fw-bold">Detalle <span class="fw-normal text-muted">(opcional)</span></label>
-            <input type="text" id="Descripcion" class="form-control form-control-lg" maxlength="1000" />
-        </div>
-
-        <button type="button" class="btn btn-primary btn-lg w-100 py-3 fs-4 fw-semibold">Guardar gasto</button>
+            <button type="submit" class="btn btn-primary btn-lg w-100 py-3 fs-4 fw-semibold">Guardar gasto</button>
+        </form>
     </section>
 
     <section class="col-lg-7">
@@ -85,3 +61,9 @@
         }
     </section>
 </div>
+
+@* NUEVO: REVISA LOS CAMPOS EN EL NAVEGADOR Y MUESTRA LOS ERRORES SIN ENVIAR EL FORMULARIO.
+   EL CONTROLLER LOS REVISA OTRA VEZ CON ModelState, PORQUE LO DEL NAVEGADOR SE PUEDE SALTAR *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

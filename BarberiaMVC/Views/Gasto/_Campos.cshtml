@@ -1,0 +1,43 @@
+@model Gasto
+@{
+    var gastosComunes = new[] { "Luz", "Agua", "Alquiler", "Provisiones" };
+}
+
+@* CAMPOS DEL FORMULARIO DE GASTOS *@
+<div class="mb-4">
+    <label for="Nombre" class="form-label fs-4 fw-bold">¿En qué gastaste?</label>
+    <input asp-for="Nombre" class="form-control form-control-lg" />
+    @* NUEVO: AQUI SALE EL MENSAJE DE ERROR DE NOMBRE. EL TEXTO VIENE DEL MODELO, DE [Required] Y [MaxLength] *@
+    <span asp-validation-for="Nombre" class="text-danger fs-5"></span>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        @foreach (var gasto in gastosComunes)
+        {
+            <button type="button" class="btn btn-outline-primary btn-lg rounded-pill">@gasto</button>
+        }
+    </div>
+</div>
+
+<div class="mb-4">
+    <label for="Monto" class="form-label fs-4 fw-bold">¿Cuánto?</label>
+    <div class="input-group input-group-lg">
+        <span class="input-group-text">RD$</span>
+        @* NUEVO: value="" PARA QUE EMPIECE VACIO. SIN ESO SALE 0, QUE ES LO QUE TRAE UN Gasto NUEVO *@
+        <input asp-for="Monto" type="number" class="form-control" min="1" max="99999" value="" />
+    </div>
+    @* NUEVO: VA FUERA DEL input-group PARA QUE EL ERROR SALGA DEBAJO Y NO AL LADO *@
+    <span asp-validation-for="Monto" class="text-danger fs-5"></span>
+</div>
+
+<div class="mb-4">
+    <label for="Fecha" class="form-label fs-4 fw-bold">Fecha</label>
+    <input asp-for="Fecha" type="date" class="form-control form-control-lg" />
+    @* NUEVO: MENSAJE DE ERROR DE LA FECHA *@
+    <span asp-validation-for="Fecha" class="text-danger fs-5"></span>
+</div>
+
+<div class="mb-4">
+    <label for="Descripcion" class="form-label fs-4 fw-bold">Detalle <span class="fw-normal text-muted">(opcional)</span></label>
+    <input asp-for="Descripcion" class="form-control form-control-lg" />
+    @* NUEVO: MENSAJE DE ERROR DE LA DESCRIPCION *@
+    <span asp-validation-for="Descripcion" class="text-danger fs-5"></span>
+</div>
