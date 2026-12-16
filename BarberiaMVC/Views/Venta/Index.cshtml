@@ -6,7 +6,7 @@
     var fechaHoy = DateTime.Today.ToString("dddd d 'de' MMMM", CultureInfo.GetCultureInfo("es"));
 }
 
-<div class="row g-4 g-xl-5">
+<div class="row g-4 g-xl-5" id="pantallaVender" data-dia="@DateTime.Today.ToString("yyyy-MM-dd")">
     <section class="col-lg-8">
         <h1 class="titulo">Servicios</h1>
         <p class="ayuda">Toca el servicio que hiciste. Se anota solo.</p>

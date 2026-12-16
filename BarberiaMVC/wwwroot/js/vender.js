@@ -17,3 +17,14 @@ ventana.addEventListener('show.bs.modal', (evento) => {
 
 // CUANDO TERMINA DE ABRIRSE, EL CURSOR YA ESTA EN EL MONTO
 ventana.addEventListener('shown.bs.modal', () => campoMonto.focus());
+
+// LA LAPTOP PUEDE QUEDARSE ABIERTA TODA LA NOCHE. AL CAMBIAR EL DIA, LA PANTALLA SE ACTUALIZA SOLA
+const diaPantalla = document.getElementById('pantallaVender').dataset.dia;
+
+setInterval(() => {
+    const hoy = new Date();
+    const dia = [hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+
+    // SI HAY UNA VENTANITA ABIERTA SE ESPERA, PARA NO BORRAR LO QUE SE ESTA ESCRIBIENDO
+    if (dia !== diaPantalla && !document.querySelector('.modal.show')) location.reload();
+}, 60000);
