@@ -29,7 +29,7 @@
                                 data-bs-toggle="modal" data-bs-target="#ventanaMonto"
                                 data-url="@Url.Action("RegistrarServicio")" data-campo="servicioId" data-id="@servicio.Id"
                                 data-nombre="@servicio.Nombre" data-precio="@servicio.Monto.EnPesos()"
-                                aria-label="Cobrar otro monto por @servicio.Nombre">Otro monto</button>
+                                aria-label="Cobrar otro monto por @servicio.Nombre">Cobré otro precio</button>
                     </div>
                 </div>
             }
@@ -61,7 +61,7 @@
                                 data-bs-toggle="modal" data-bs-target="#ventanaMonto"
                                 data-url="@Url.Action("RegistrarProducto")" data-campo="productoId" data-id="@producto.Id"
                                 data-nombre="@producto.Nombre" data-precio="@producto.Monto.EnPesos()"
-                                aria-label="Cobrar otro monto por @producto.Nombre">Otro monto</button>
+                                aria-label="Cobrar otro monto por @producto.Nombre">Cobré otro precio</button>
                     </div>
                 </div>
             }
@@ -76,7 +76,7 @@
     <section class="col-lg-4">
         <div class="total mb-4">
             <div>
-                Hoy, @fechaHoy
+                Cobrado hoy, @fechaHoy
                 <strong class="cifra privado">@Model.TotalVentas.EnPesos()</strong>
                 <div class="etiqueta"><strong>@Model.CantidadServicios</strong> @(Model.CantidadServicios == 1 ? "servicio hecho" : "servicios hechos")</div>
             </div>
@@ -150,7 +150,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline-primary btn-lg" data-bs-dismiss="modal">Cancelar</button>
-                <button type="submit" class="btn btn-primary btn-lg">Guardar venta</button>
+                <button type="submit" class="btn btn-primary btn-lg">Anotar venta</button>
             </div>
         </form>
     </div>
@@ -176,7 +176,7 @@
                                 data-bs-toggle="modal" data-bs-target="#ventanaMonto"
                                 data-url="@Url.Action("RegistrarProducto")" data-campo="productoId" data-id="@producto.Id"
                                 data-nombre="@producto.Nombre" data-precio="@producto.Monto.EnPesos()"
-                                aria-label="Cobrar otro monto por @producto.Nombre">Otro monto</button>
+                                aria-label="Cobrar otro monto por @producto.Nombre">Cobré otro precio</button>
                         <button type="submit" form="cobrarProducto" name="productoId" value="@producto.Id"
                                 class="btn btn-primary btn-lg px-4" aria-label="Cobrar @producto.Nombre">Cobrar</button>
                     </li>

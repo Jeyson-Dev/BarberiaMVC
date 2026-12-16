@@ -5,14 +5,14 @@
 
 <div class="row">
     <div class="col-lg-7">
-        <h1 class="titulo">Editar servicio</h1>
+        <h1 class="titulo">Cambiar servicio</h1>
 
         <form class="panel" asp-action="Editar" method="post">
             <partial name="_Campos" model="Model" />
 
             <div class="d-flex flex-wrap gap-3">
                 <button type="submit" class="btn btn-primary btn-lg px-4">Guardar</button>
-                <a class="btn btn-outline-primary btn-lg px-4" asp-action="Index">Volver</a>
+                <a class="btn btn-outline-primary btn-lg px-4" asp-action="Index">Volver sin guardar</a>
                 <button type="submit" form="formEliminar" class="btn btn-quitar btn-lg px-4 ms-auto">
                     Eliminar
                 </button>

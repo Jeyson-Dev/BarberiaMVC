@@ -14,7 +14,7 @@
 {
     <div class="panel text-center py-5">
         <p class="h4 fw-bold">Todavía no hay servicios</p>
-        <p class="fs-5 text-muted">Agrega el primero para poder vender.</p>
+        <p class="fs-5 text-muted">Toca el botón azul para agregar el primero.</p>
         <a class="btn btn-primary btn-lg px-4 fw-semibold" asp-action="Crear">Agregar servicio</a>
     </div>
 }
@@ -41,7 +41,7 @@ else
                     <td class="text-end fw-bold text-nowrap">@item.Monto.EnPesos()</td>
                     <td class="text-end">
                         <a class="btn btn-outline-primary btn-lg" asp-action="Editar" asp-route-id="@item.Id"
-                           aria-label="Editar @item.Nombre">Editar</a>
+                           aria-label="Cambiar @item.Nombre">Cambiar</a>
                     </td>
                 </tr>
             }

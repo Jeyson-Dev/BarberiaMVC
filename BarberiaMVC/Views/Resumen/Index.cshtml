@@ -45,7 +45,7 @@
                value="@Model.Fin.ToString(formatoUrl)" />
     </div>
     <div class="col-sm-auto">
-        <button type="submit" class="btn btn-outline-primary btn-lg px-4 fw-semibold">Filtrar</button>
+        <button type="submit" class="btn btn-outline-primary btn-lg px-4 fw-semibold">Ver estos días</button>
     </div>
 </form>
 
@@ -53,7 +53,7 @@
     <div class="col-md-4">
         <div class="panel h-100">
             <div class="fs-5">
-                Entró
+                Dinero que entró
                 <strong class="cifra privado">@Model.Ingresos.EnPesos()</strong>
             </div>
         </div>
@@ -61,7 +61,7 @@
     <div class="col-md-4">
         <div class="panel h-100">
             <div class="fs-5">
-                Salió
+                Dinero que gastaste
                 <strong class="cifra privado">@Model.Gastos.EnPesos()</strong>
             </div>
         </div>
@@ -69,7 +69,7 @@
     <div class="col-md-4">
         <div class="total h-100 @(Model.Ganancia < 0 ? "pierde" : "gana")">
             <div class="fs-5">
-                @(Model.Ganancia < 0 ? "Te falta" : "Te queda")
+                @(Model.Ganancia < 0 ? "Perdiste" : "Ganaste")
                 <strong class="cifra privado">@Math.Abs(Model.Ganancia).EnPesos()</strong>
             </div>
         </div>

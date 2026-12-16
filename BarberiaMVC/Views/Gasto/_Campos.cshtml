@@ -30,14 +30,14 @@
 </div>
 
 <div class="mb-4">
-    <label for="Fecha" class="form-label fs-4 fw-bold">Fecha</label>
+    <label for="Fecha" class="form-label fs-4 fw-bold">¿Qué día?</label>
     <input asp-for="Fecha" type="date" max="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control form-control-lg" />
     @* NUEVO: MENSAJE DE ERROR DE LA FECHA *@
     <span asp-validation-for="Fecha" class="text-danger fs-5"></span>
 </div>
 
 <div class="mb-4">
-    <label for="Descripcion" class="form-label fs-4 fw-bold">Detalle <span class="fw-normal text-muted">(opcional)</span></label>
+    <label for="Descripcion" class="form-label fs-4 fw-bold">Nota <span class="fw-normal text-muted">(si quieres)</span></label>
     <input asp-for="Descripcion" class="form-control form-control-lg" />
     @* NUEVO: MENSAJE DE ERROR DE LA DESCRIPCION *@
     <span asp-validation-for="Descripcion" class="text-danger fs-5"></span>
