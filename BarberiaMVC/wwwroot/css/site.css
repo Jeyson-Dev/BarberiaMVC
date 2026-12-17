@@ -53,6 +53,14 @@
   font-weight: 600;
 }
 
+/* CON CINCO OPCIONES, EN UNA PANTALLA MEDIANA VAN MAS JUNTAS PARA QUE QUEPAN EN UNA LINEA */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .barra .navbar-nav .nav-link {
+    padding: 10px 11px;
+    font-size: 1.1rem;
+  }
+}
+
 .barra .nav-link:hover {
   background: rgba(255, 255, 255, .08);
   color: #fff;
