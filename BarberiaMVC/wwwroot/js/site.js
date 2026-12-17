@@ -1,3 +1,17 @@
+// UN DOBLE CLIC TARDA HASTA MEDIO SEGUNDO, Y LA PAGINA RECARGA ANTES: EL SEGUNDO CLIC CAIA EN LA PAGINA NUEVA
+// Y COBRABA OTRA VEZ. POR ESO SE IGNORAN LOS CLICS JUSTO DESPUES DE ABRIRSE UNA PAGINA O UNA VENTANITA.
+// performance.now() SON LOS MILISEGUNDOS DESDE QUE SE PIDIO ESTA PAGINA
+const ESPERA = 600;
+let abierta = 0;
+
+document.addEventListener('show.bs.modal', () => { abierta = performance.now(); });
+
+document.addEventListener('click', (evento) => {
+    if (performance.now() - abierta >= ESPERA) return;
+    evento.preventDefault();
+    evento.stopPropagation();
+}, true);
+
 // pendiente ES EL FORMULARIO QUE ESPERA RESPUESTA. confirmado ES EL QUE YA DIJO QUE SI
 let pendiente = null;
 let confirmado = null;
