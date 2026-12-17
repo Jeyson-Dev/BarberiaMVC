@@ -141,11 +141,6 @@
   color: #fff;
 }
 
-.total.pierde {
-  background: var(--rojo);
-  color: #fff;
-}
-
 .cifra {
   display: block;
   font-size: clamp(2.2rem, 3.6vw, 3.4rem);
