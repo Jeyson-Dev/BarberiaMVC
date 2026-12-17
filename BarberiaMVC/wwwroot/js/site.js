@@ -19,7 +19,10 @@ document.addEventListener('submit', (evento) => {
         evento.preventDefault();
         pendiente = formulario;
         document.getElementById('preguntaConfirmar').textContent = formulario.dataset.confirmar;
-        document.getElementById('aceptarConfirmar').textContent = formulario.dataset.aceptar;
+        const aceptar = document.getElementById('aceptarConfirmar');
+        aceptar.textContent = formulario.dataset.aceptar;
+        // ROJO PARA QUITAR. SI EL FORMULARIO TRAE OTRO COLOR (data-color), SE USA ESE
+        aceptar.className = `btn btn-lg py-3 ${formulario.dataset.color ?? 'btn-quitar'}`;
         bootstrap.Modal.getOrCreateInstance('#ventanaConfirmar').show();
         return;
     }
