@@ -52,41 +52,45 @@ namespace BarberiaMVC.Services
                 .FirstOrDefaultAsync(c => c.Id == cuentaId && c.FechaCierre == null);
         }
 
-        public async Task<bool> AnotarServicio(int cuentaId, int servicioId)
+        // DEVUELVE LO ANOTADO, O NULL SI NO SE PUDO
+        public async Task<Consumo?> AnotarServicio(int cuentaId, int servicioId)
         {
             var servicio = await _context.Servicios.FindAsync(servicioId);
             if (servicio is null)
-                return false;
+                return null;
 
             return await Anotar(cuentaId, servicio.Nombre, servicio.Monto, esServicio: true);
         }
 
-        public async Task<bool> AnotarProducto(int cuentaId, int productoId)
+        // DEVUELVE LO ANOTADO, O NULL SI NO SE PUDO
+        public async Task<Consumo?> AnotarProducto(int cuentaId, int productoId)
         {
             var producto = await _context.Productos.FindAsync(productoId);
             if (producto is null)
-                return false;
+                return null;
 
             return await Anotar(cuentaId, producto.Nombre, producto.Monto, esServicio: false);
         }
 
         // LO QUE TIENEN EN COMUN ANOTAR UN SERVICIO Y UN PRODUCTO
-        private async Task<bool> Anotar(int cuentaId, string nombre, decimal monto, bool esServicio)
+        private async Task<Consumo?> Anotar(int cuentaId, string nombre, decimal monto, bool esServicio)
         {
             var cuenta = await ObtenerAbierta(cuentaId);
             if (cuenta is null)
-                return false;
+                return null;
 
-            cuenta.Consumos.Add(new Consumo
+            var consumo = new Consumo
             {
                 Nombre = nombre,
                 Monto = monto,
                 Fecha = DateTime.Now,
                 EsServicio = esServicio
-            });
+            };
+
+            cuenta.Consumos.Add(consumo);
             await _context.SaveChangesAsync();
 
-            return true;
+            return consumo;
         }
 
         public async Task<bool> QuitarConsumo(int cuentaId, int consumoId)

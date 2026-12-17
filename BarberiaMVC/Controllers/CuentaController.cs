@@ -111,12 +111,12 @@ namespace BarberiaMVC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private IActionResult MostrarAnotado(int id, bool anotado)
+        private IActionResult MostrarAnotado(int id, Consumo? consumo)
         {
-            if (anotado)
-                TempData["Exito"] = "¡Listo! Anotado en la cuenta";
-            else
+            if (consumo is null)
                 TempData["Error"] = "No se anotó. Inténtalo otra vez.";
+            else
+                TempData["Exito"] = $"¡Listo! Anotado: {consumo.Nombre}, {consumo.Monto.EnPesos()}";
 
             return RedirectToAction(nameof(Detalle), new { id });
         }
