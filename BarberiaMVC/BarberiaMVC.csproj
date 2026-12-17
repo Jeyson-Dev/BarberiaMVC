@@ -12,7 +12,7 @@
     <OutputType>WinExe</OutputType>
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>MiBarberia</AssemblyName>
-    <Version>1.0.0</Version>
+    <Version>1.2.0</Version>
     <ApplicationIcon>wwwroot\favicon.ico</ApplicationIcon>
     <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
     <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
