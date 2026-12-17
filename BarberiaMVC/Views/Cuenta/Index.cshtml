@@ -12,18 +12,28 @@
         }
         else
         {
-            <p class="ayuda">Toca una cuenta para anotar algo o para cobrarla.</p>
+            <p class="ayuda">Para anotar algo, toca «Ver cuenta». Cuando te paguen, toca «Pagó».</p>
         }
         <div class="cuadricula cuentas">
             @foreach (var cuenta in Model)
             {
-                <a class="tarjeta tarjeta-cuenta" asp-action="Detalle" asp-route-id="@cuenta.Id">
+                <div class="tarjeta tarjeta-cuenta">
                     <b class="text-break">@cuenta.Cliente</b>
                     <span class="text-muted"><partial name="_AbiertaDesde" model="cuenta" /></span>
                     <span class="cifra privado">@cuenta.Total.EnPesos()</span>
                     <span class="mb-3">@(cuenta.Consumos.Count switch { 0 => "Todavía nada", 1 => "1 cosa anotada", var n => $"{n} cosas anotadas" })</span>
-                    <span class="ver">Ver cuenta</span>
-                </a>
+                    <div class="d-flex gap-2 mt-auto">
+                        <a class="btn btn-outline-primary btn-lg flex-fill py-3 fw-semibold" asp-action="Detalle" asp-route-id="@cuenta.Id"
+                           aria-label="Ver la cuenta de @cuenta.Cliente">Ver cuenta</a>
+                        @if (cuenta.Consumos.Count > 0)
+                        {
+                            <form class="flex-fill" asp-action="Cobrar" asp-route-id="@cuenta.Id" method="post" data-color="btn-pago"
+                                  data-confirmar="¿@cuenta.Cliente ya te pagó @cuenta.Total.EnPesos()?" data-aceptar="Sí, ya pagó">
+                                <button type="submit" class="btn btn-pago btn-lg w-100 py-3 fs-5" aria-label="@cuenta.Cliente pagó">Pagó</button>
+                            </form>
+                        }
+                    </div>
+                </div>
             }
         </div>
     </section>
@@ -44,3 +54,8 @@
         </form>
     </section>
 </div>
+
+@* EL CURSOR YA ESTA EN EL NOMBRE: SE ESCRIBE SIN TENER QUE TOCAR EL CAMPO. preventScroll EVITA QUE LA PANTALLA BAJE SOLA *@
+@section Scripts {
+    <script>document.getElementById('Cliente').focus({ preventScroll: true });</script>
+}
