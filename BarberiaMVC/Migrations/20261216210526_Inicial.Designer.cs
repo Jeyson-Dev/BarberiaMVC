@@ -3,7 +3,6 @@ using System;
 using BarberiaMVC.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
@@ -12,39 +11,35 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BarberiaMVC.Migrations;
 
 [DbContext(typeof(BarberiaContext))]
-[Migration("20261214213417_AgregarLimitesDeTexto")]
-partial class _20261214213417_AgregarLimitesDeTexto
+[Migration("20261216210526_Inicial")]
+partial class _20261216210526_Inicial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
-        modelBuilder
-            .HasAnnotation("ProductVersion", "11.0.1")
-            .HasAnnotation("Relational:MaxIdentifierLength", 128);
-
-        SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+        modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
 
         modelBuilder.Entity("BarberiaMVC.Models.Gasto", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
-
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                    .HasColumnType("INTEGER");
 
                 b.Property<string>("Descripcion")
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(1000)
+                    .HasColumnType("TEXT");
 
                 b.Property<DateTime>("Fecha")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("TEXT");
 
                 b.Property<decimal>("Monto")
-                    .HasColumnType("decimal(18,2)");
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Nombre")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(250)
+                    .HasColumnType("TEXT");
 
                 b.HasKey("Id");
 
@@ -53,26 +48,27 @@ partial class _20261214213417_AgregarLimitesDeTexto
 
         modelBuilder.Entity("BarberiaMVC.Models.Producto", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
-
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                    .HasColumnType("INTEGER");
 
                 b.Property<string>("Descripcion")
                     .HasMaxLength(1000)
-                    .HasColumnType("nvarchar(1000)");
+                    .HasColumnType("TEXT");
+
+                b.Property<bool>("EnPantallaPrincipal")
+                    .HasColumnType("INTEGER");
 
                 b.Property<string>("Imagen")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("TEXT");
 
                 b.Property<decimal>("Monto")
-                    .HasColumnType("decimal(18,2)");
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Nombre")
                     .IsRequired()
                     .HasMaxLength(250)
-                    .HasColumnType("nvarchar(250)");
+                    .HasColumnType("TEXT");
 
                 b.HasKey("Id");
 
@@ -81,23 +77,21 @@ partial class _20261214213417_AgregarLimitesDeTexto
 
         modelBuilder.Entity("BarberiaMVC.Models.Servicio", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
-
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                    .HasColumnType("INTEGER");
 
                 b.Property<string>("Descripcion")
                     .HasMaxLength(1000)
-                    .HasColumnType("nvarchar(1000)");
+                    .HasColumnType("TEXT");
 
                 b.Property<decimal>("Monto")
-                    .HasColumnType("decimal(18,2)");
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Nombre")
                     .IsRequired()
                     .HasMaxLength(250)
-                    .HasColumnType("nvarchar(250)");
+                    .HasColumnType("TEXT");
 
                 b.HasKey("Id");
 
@@ -106,27 +100,25 @@ partial class _20261214213417_AgregarLimitesDeTexto
 
         modelBuilder.Entity("BarberiaMVC.Models.Venta", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
-
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                    .HasColumnType("INTEGER");
 
                 b.Property<bool>("EsServicio")
-                    .HasColumnType("bit");
+                    .HasColumnType("INTEGER");
 
                 b.Property<DateTime>("Fecha")
-                    .HasColumnType("datetime2");
+                    .HasColumnType("TEXT");
 
                 b.Property<decimal>("MontoCobrado")
-                    .HasColumnType("decimal(18,2)");
+                    .HasColumnType("TEXT");
 
                 b.Property<decimal>("MontoOriginal")
-                    .HasColumnType("decimal(18,2)");
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Nombre")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("TEXT");
 
                 b.HasKey("Id");
 

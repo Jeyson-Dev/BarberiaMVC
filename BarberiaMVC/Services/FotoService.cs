@@ -1,6 +1,8 @@
+using BarberiaMVC.Escritorio;
+
 namespace BarberiaMVC.Services
 {
-    // NUEVO: GUARDA Y BORRA LAS FOTOS EN wwwroot/img/productos.
+    // NUEVO: GUARDA Y BORRA LAS FOTOS EN LA CARPETA DE DATOS, FUERA DEL .exe.
     // EN LA BASE DE DATOS SOLO SE GUARDA EL NOMBRE DEL ARCHIVO
     public class FotoService
     {
@@ -9,10 +11,9 @@ namespace BarberiaMVC.Services
 
         private readonly string _carpeta;
 
-        // IWebHostEnvironment SABE EN QUE CARPETA DEL DISCO ESTA wwwroot
-        public FotoService(IWebHostEnvironment entorno)
+        public FotoService(CarpetaDatos carpeta)
         {
-            _carpeta = Path.Combine(entorno.WebRootPath, "img", "productos");
+            _carpeta = carpeta.Fotos;
         }
 
         // DEVUELVE EL MENSAJE DE ERROR, O NULL SI LA FOTO SE PUEDE USAR
