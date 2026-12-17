@@ -16,7 +16,7 @@ partial class BarberiaContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261216170640_AgregarEnPantallaPrincipal";
+    public override string LastMigrationId => "20261217175340_AgregarCuentas";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -26,6 +26,63 @@ partial class BarberiaContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+        modelBuilder.Entity("BarberiaMVC.Models.Consumo", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<int>("CuentaId")
+                    .HasColumnType("int");
+
+                b.Property<bool>("EsServicio")
+                    .HasColumnType("bit");
+
+                b.Property<DateTime>("Fecha")
+                    .HasColumnType("datetime2");
+
+                b.Property<decimal>("Monto")
+                    .HasColumnType("decimal(18,2)");
+
+                b.Property<string>("Nombre")
+                    .IsRequired()
+                    .HasMaxLength(250)
+                    .HasColumnType("nvarchar(250)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CuentaId");
+
+                b.ToTable("Consumos");
+            });
+
+        modelBuilder.Entity("BarberiaMVC.Models.Cuenta", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("Cliente")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<DateTime>("FechaApertura")
+                    .HasColumnType("datetime2");
+
+                b.Property<DateTime?>("FechaCierre")
+                    .IsConcurrencyToken()
+                    .HasColumnType("datetime2");
+
+                b.HasKey("Id");
+
+                b.ToTable("Cuentas");
+            });
 
         modelBuilder.Entity("BarberiaMVC.Models.Gasto", b =>
             {
@@ -138,6 +195,20 @@ partial class BarberiaContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Ventas");
+            });
+
+        modelBuilder.Entity("BarberiaMVC.Models.Consumo", b =>
+            {
+                b.HasOne("BarberiaMVC.Models.Cuenta", null)
+                    .WithMany("Consumos")
+                    .HasForeignKey("CuentaId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("BarberiaMVC.Models.Cuenta", b =>
+            {
+                b.Navigation("Consumos");
             });
 #pragma warning restore 612, 618
     }
