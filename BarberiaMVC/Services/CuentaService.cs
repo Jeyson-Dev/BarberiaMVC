@@ -13,6 +13,13 @@ namespace BarberiaMVC.Services
             _context = context;
         }
 
+        // BUSCA UNA CUENTA ABIERTA CON ESE NOMBRE, SIN IMPORTAR MAYUSCULAS. SIRVE PARA NO ABRIR DOS AL MISMO CLIENTE
+        public async Task<Cuenta?> BuscarAbierta(string cliente)
+        {
+            var abiertas = await ListarAbiertas();
+            return abiertas.FirstOrDefault(c => c.Cliente.Equals(cliente.Trim(), StringComparison.CurrentCultureIgnoreCase));
+        }
+
         // DEVUELVE EL Id DE LA CUENTA NUEVA, PARA PODER ABRIR SU PANTALLA
         public async Task<int> AbrirCuenta(string cliente)
         {

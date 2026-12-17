@@ -54,6 +54,14 @@ namespace BarberiaMVC.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
+            // CON DOS CUENTAS DEL MISMO CLIENTE, LO QUE DEBE QUEDARIA REPARTIDO. SE LLEVA A LA QUE YA TIENE
+            var existente = await _cuenta.BuscarAbierta(cuenta.Cliente);
+            if (existente is not null)
+            {
+                TempData["Error"] = $"{existente.Cliente} ya tenía esta cuenta abierta. Si es otra persona, ábrela con otro nombre, como «{existente.Cliente} 2».";
+                return RedirectToAction(nameof(Detalle), new { id = existente.Id });
+            }
+
             var id = await _cuenta.AbrirCuenta(cuenta.Cliente);
             TempData["Exito"] = "¡Listo! Cuenta abierta";
             return RedirectToAction(nameof(Detalle), new { id });
