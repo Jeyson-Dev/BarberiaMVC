@@ -69,7 +69,7 @@
         </div>
     </div>
     <div class="col-md-4">
-        <div class="total h-100 @(Model.Ganancia < 0 ? "" : "gana")">
+        <div class="total h-100 @(Model.Ganancia < 0 ? "falta" : "gana")">
             <div class="fs-5">
                 @(Model.Ganancia < 0 ? "Te falta por recuperar" : "Ganaste")
                 <strong class="cifra privado">@Math.Abs(Model.Ganancia).EnPesos()</strong>
