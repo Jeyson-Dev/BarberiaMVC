@@ -26,6 +26,7 @@ namespace BarberiaMVC
             builder.Services.AddScoped<GastoService>();
             builder.Services.AddScoped<ResumenService>();
             builder.Services.AddScoped<FotoService>();
+            builder.Services.AddScoped<CuentaService>();
 
             // Add services to the container.
             // NUEVO: PONE EN ESPAÑOL LOS MENSAJES QUE ASP.NET CREA SOLO, COMO "The value '' is invalid"
