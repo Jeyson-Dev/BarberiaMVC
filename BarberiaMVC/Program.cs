@@ -70,6 +70,7 @@ namespace BarberiaMVC
             builder.Services.AddScoped<ResumenService>();
             builder.Services.AddScoped<FotoService>();
             builder.Services.AddScoped<CopiaService>();
+            builder.Services.AddScoped<CuentaService>();
 
             // NUEVO: PONE EN ESPAÑOL LOS MENSAJES QUE ASP.NET CREA SOLO, COMO "The value '' is invalid"
             builder.Services.AddControllersWithViews(opciones =>

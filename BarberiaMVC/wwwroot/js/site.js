@@ -1,3 +1,17 @@
+// UN DOBLE CLIC TARDA HASTA MEDIO SEGUNDO, Y LA PAGINA RECARGA ANTES: EL SEGUNDO CLIC CAIA EN LA PAGINA NUEVA
+// Y COBRABA OTRA VEZ. POR ESO SE IGNORAN LOS CLICS JUSTO DESPUES DE ABRIRSE UNA PAGINA O UNA VENTANITA.
+// performance.now() SON LOS MILISEGUNDOS DESDE QUE SE PIDIO ESTA PAGINA
+const ESPERA = 600;
+let abierta = 0;
+
+document.addEventListener('show.bs.modal', () => { abierta = performance.now(); });
+
+document.addEventListener('click', (evento) => {
+    if (performance.now() - abierta >= ESPERA) return;
+    evento.preventDefault();
+    evento.stopPropagation();
+}, true);
+
 // pendiente ES EL FORMULARIO QUE ESPERA RESPUESTA. confirmado ES EL QUE YA DIJO QUE SI
 let pendiente = null;
 let confirmado = null;
@@ -19,7 +33,10 @@ document.addEventListener('submit', (evento) => {
         evento.preventDefault();
         pendiente = formulario;
         document.getElementById('preguntaConfirmar').textContent = formulario.dataset.confirmar;
-        document.getElementById('aceptarConfirmar').textContent = formulario.dataset.aceptar;
+        const aceptar = document.getElementById('aceptarConfirmar');
+        aceptar.textContent = formulario.dataset.aceptar;
+        // ROJO PARA QUITAR. SI EL FORMULARIO TRAE OTRO COLOR (data-color), SE USA ESE
+        aceptar.className = `btn btn-lg py-3 ${formulario.dataset.color ?? 'btn-quitar'}`;
         bootstrap.Modal.getOrCreateInstance('#ventanaConfirmar').show();
         return;
     }
@@ -30,6 +47,7 @@ document.addEventListener('submit', (evento) => {
     }
 
     formulario.dataset.enviado = 'si';
+    sessionStorage.setItem('posicion', JSON.stringify({ pantalla: document.title, y: scrollY }));
 });
 
 // AL VOLVER CON EL BOTON ATRAS, LOS FORMULARIOS SE PUEDEN USAR OTRA VEZ
@@ -37,6 +55,15 @@ window.addEventListener('pageshow', () => {
     confirmado = null;
     document.querySelectorAll('form[data-enviado]').forEach((f) => delete f.dataset.enviado);
 });
+
+// DESPUES DE ANOTAR ALGO SE VUELVE A LA MISMA ALTURA, PARA NO TENER QUE BAJAR OTRA VEZ.
+// SI HUBO UN ERROR SE QUEDA ARRIBA, QUE ES DONDE SALE EL MENSAJE
+const posicion = JSON.parse(sessionStorage.getItem('posicion'));
+sessionStorage.removeItem('posicion');
+
+if (posicion?.pantalla === document.title && !document.querySelector('.alert-danger')) {
+    scrollTo({ top: posicion.y, behavior: 'instant' });
+}
 
 // BOTON DEL OJO: TAPA LOS MONTOS Y LO RECUERDA AUNQUE SE CIERRE LA APP
 const botonOjo = document.getElementById('ocultarMontos');

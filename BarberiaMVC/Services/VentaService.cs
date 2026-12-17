@@ -13,17 +13,18 @@ namespace BarberiaMVC.Services
             _context = context;
         }
 
-        public async Task<bool> RegistrarVentaServicio(int servicioId, decimal? montoCobrado)
+        // DEVUELVE LA VENTA ANOTADA, O NULL SI NO SE PUDO
+        public async Task<Venta?> RegistrarVentaServicio(int servicioId, decimal? montoCobrado)
         {
             // NO SE PERMITE COBRAR UN MONTO NEGATIVO. EL 0 SI, POR SI SE REGALA
             // NUEVO: TAMPOCO MAS DE 99999 NI CON DECIMALES. % 1 ES LO QUE SOBRA DESPUES DEL PUNTO
             // SE USA > 0 Y NO != 0 PORQUE CON NULL (PRECIO NORMAL) != DA TRUE Y RECHAZARIA LA VENTA
             if (montoCobrado < 0 || montoCobrado > 99999 || montoCobrado % 1 > 0)
-                return false;
+                return null;
 
             var servicioExistente = await _context.Servicios.FindAsync(servicioId);
             if (servicioExistente is null)
-                return false;
+                return null;
 
             // ??= SIGNIFICA: SI ES NULL, USA ESTE VALOR. ASI SE COBRA EL PRECIO NORMAL
             montoCobrado ??= servicioExistente.Monto;
@@ -41,20 +42,21 @@ namespace BarberiaMVC.Services
             _context.Ventas.Add(nuevaVenta);
             await _context.SaveChangesAsync();
 
-            return true;
+            return nuevaVenta;
         }
 
-        public async Task<bool> RegistrarVentaProducto(int productoId, decimal? montoCobrado)
+        // DEVUELVE LA VENTA ANOTADA, O NULL SI NO SE PUDO
+        public async Task<Venta?> RegistrarVentaProducto(int productoId, decimal? montoCobrado)
         {
             // NO SE PERMITE COBRAR UN MONTO NEGATIVO. EL 0 SI, POR SI SE REGALA
             // NUEVO: TAMPOCO MAS DE 99999 NI CON DECIMALES. % 1 ES LO QUE SOBRA DESPUES DEL PUNTO
             // SE USA > 0 Y NO != 0 PORQUE CON NULL (PRECIO NORMAL) != DA TRUE Y RECHAZARIA LA VENTA
             if (montoCobrado < 0 || montoCobrado > 99999 || montoCobrado % 1 > 0)
-                return false;
+                return null;
 
             var productoExistente = await _context.Productos.FindAsync(productoId);
             if (productoExistente is null)
-                return false;
+                return null;
 
             // ??= SIGNIFICA: SI ES NULL, USA ESTE VALOR. ASI SE COBRA EL PRECIO NORMAL
             montoCobrado ??= productoExistente.Monto;
@@ -72,7 +74,7 @@ namespace BarberiaMVC.Services
             _context.Ventas.Add(nuevaVenta);
             await _context.SaveChangesAsync();
 
-            return true;
+            return nuevaVenta;
         }
 
         public async Task<List<Venta>> ListarVentasHoy()

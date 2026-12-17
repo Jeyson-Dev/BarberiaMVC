@@ -1,0 +1,6 @@
+@using System.Globalization
+@model Cuenta
+@* SI ES DE HOY SE DICE LA HORA. SI ES DE OTRO DIA, EL DIA *@
+@(Model.FechaApertura.Date == DateTime.Today
+    ? $"Abierta desde las {Model.FechaApertura:h:mm tt}"
+    : "Abierta desde el " + Model.FechaApertura.ToString("dddd d 'de' MMMM", CultureInfo.GetCultureInfo("es")))
