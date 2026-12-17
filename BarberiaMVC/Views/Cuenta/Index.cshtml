@@ -12,7 +12,7 @@
         }
         else
         {
-            <p class="ayuda">Para anotar algo, toca «Ver cuenta». Cuando te paguen, toca «Pagó».</p>
+            <p class="ayuda">Para anotar algo, toca la cuenta. Cuando te paguen, toca «Pagó».</p>
         }
         <div class="cuadricula cuentas">
             @foreach (var cuenta in Model)
@@ -23,11 +23,11 @@
                     <span class="cifra privado">@cuenta.Total.EnPesos()</span>
                     <span class="mb-3">@(cuenta.Consumos.Count switch { 0 => "Todavía nada", 1 => "1 cosa anotada", var n => $"{n} cosas anotadas" })</span>
                     <div class="d-flex gap-2 mt-auto">
-                        <a class="btn btn-outline-primary btn-lg flex-fill py-3 fw-semibold" asp-action="Detalle" asp-route-id="@cuenta.Id"
+                        <a class="btn btn-outline-primary btn-lg flex-fill py-3 fw-semibold stretched-link" asp-action="Detalle" asp-route-id="@cuenta.Id"
                            aria-label="Ver la cuenta de @cuenta.Cliente">Ver cuenta</a>
                         @if (cuenta.Consumos.Count > 0)
                         {
-                            <form class="flex-fill" asp-action="Cobrar" asp-route-id="@cuenta.Id" method="post" data-color="btn-pago"
+                            <form class="flex-fill position-relative z-2" asp-action="Cobrar" asp-route-id="@cuenta.Id" method="post" data-color="btn-pago"
                                   data-confirmar="¿@cuenta.Cliente ya te pagó @cuenta.Total.EnPesos()?" data-aceptar="Sí, ya pagó">
                                 <button type="submit" class="btn btn-pago btn-lg w-100 py-3 fs-5" aria-label="@cuenta.Cliente pagó">Pagó</button>
                             </form>
