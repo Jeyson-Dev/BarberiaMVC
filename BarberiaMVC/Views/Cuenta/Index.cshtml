@@ -1,0 +1,46 @@
+@model List<Cuenta>
+@{
+    ViewData["Title"] = "Cuentas";
+}
+
+<div class="row g-4 g-xl-5">
+    <section class="col-lg-8">
+        <h1 class="titulo">Cuentas abiertas</h1>
+        @if (Model.Count == 0)
+        {
+            <p class="text-muted fs-4">No hay cuentas abiertas. Para abrir una, escribe el nombre del cliente y toca el botón azul.</p>
+        }
+        else
+        {
+            <p class="ayuda">Toca una cuenta para anotar algo o para cobrarla.</p>
+        }
+        <div class="cuadricula cuentas">
+            @foreach (var cuenta in Model)
+            {
+                <a class="tarjeta tarjeta-cuenta" asp-action="Detalle" asp-route-id="@cuenta.Id">
+                    <b class="text-break">@cuenta.Cliente</b>
+                    <span class="text-muted"><partial name="_AbiertaDesde" model="cuenta" /></span>
+                    <span class="cifra privado">@cuenta.Total.EnPesos()</span>
+                    <span class="mb-3">@(cuenta.Consumos.Count switch { 0 => "Todavía nada", 1 => "1 cosa anotada", var n => $"{n} cosas anotadas" })</span>
+                    <span class="ver">Ver cuenta</span>
+                </a>
+            }
+        </div>
+    </section>
+
+    <section class="col-lg-4">
+        <div class="total mb-4">
+            Por cobrar
+            <strong class="cifra privado">@Model.Sum(c => c.Total).EnPesos()</strong>
+            <div class="etiqueta"><strong>@Model.Count</strong> @(Model.Count == 1 ? "cuenta abierta" : "cuentas abiertas")</div>
+        </div>
+
+        <form class="panel" asp-action="Abrir" method="post">
+            <h2 class="titulo">Abrir una cuenta</h2>
+            <label for="Cliente" class="form-label fs-4 fw-bold">¿Cómo se llama el cliente?</label>
+            <input id="Cliente" name="Cliente" class="form-control form-control-lg mb-3" maxlength="100" required
+                   autocomplete="off" placeholder="Ejemplo: Manuel" />
+            <button type="submit" class="btn btn-primary btn-lg w-100 py-3 fw-semibold">Abrir cuenta</button>
+        </form>
+    </section>
+</div>

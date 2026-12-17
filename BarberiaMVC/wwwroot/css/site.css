@@ -381,6 +381,96 @@
   }
 }
 
+/* ---------- CUENTAS ---------- */
+/* CUANTAS CUENTAS HAY ABIERTAS, VISIBLE DESDE CUALQUIER PANTALLA */
+.contador {
+  display: inline-block;
+  min-width: 30px;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: #ffc857;
+  color: var(--noche);
+  text-align: center;
+}
+
+.cuentas {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.tarjeta-cuenta {
+  width: 100%;
+  padding: 24px;
+  border: 1px solid var(--borde);
+  background: #fff;
+  color: inherit;
+  font-size: 1.25rem;
+  text-align: left;
+  text-decoration: none;
+}
+
+.tarjeta-cuenta b {
+  font-size: 1.9rem;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+.tarjeta-cuenta .cifra {
+  margin: 10px 0 16px;
+  font-size: 2.6rem;
+}
+
+.tarjeta-cuenta .ver {
+  margin-top: auto;
+  padding: 12px;
+  border-radius: 12px;
+  background: #e6effc;
+  color: var(--azul-oscuro);
+  font-weight: 600;
+  text-align: center;
+}
+
+.tarjeta-cuenta:focus-visible {
+  outline: 4px solid #ffc857;
+}
+
+/* EN LA CUENTA LOS SERVICIOS VAN MAS BAJOS QUE EN VENDER, PARA QUE TODO QUEPA SIN BAJAR */
+.servicios-cuenta .boton-servicio {
+  min-height: 110px;
+  font-size: 1.4rem;
+}
+
+.servicios-cuenta .boton-servicio b {
+  font-size: 1.8rem;
+}
+
+.btn-pago {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--verde);
+  --bs-btn-border-color: var(--verde);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #0d6448;
+  --bs-btn-hover-border-color: #0d6448;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #0d6448;
+  --bs-btn-active-border-color: #0d6448;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* LA CUENTA SE QUEDA A LA VISTA MIENTRAS SE BAJA POR LOS PRODUCTOS */
+@media (min-width: 992px) {
+  .cuenta-fija {
+    position: sticky;
+    top: 110px;
+  }
+
+  .lista-consumos {
+    max-height: max(220px, calc(100vh - 560px));
+    overflow-y: auto;
+  }
+}
+
 /* ---------- FORMULARIOS Y VENTANAS ---------- */
 .form-control,
 .input-group-text {
