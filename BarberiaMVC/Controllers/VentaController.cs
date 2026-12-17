@@ -58,14 +58,14 @@ namespace BarberiaMVC.Controllers
                 return RedirectToAction("Index");
             }
 
-            var ventaRegistrada = await _venta.RegistrarVentaServicio(servicioId, montoCobrado);
-            if (!ventaRegistrada)
+            var venta = await _venta.RegistrarVentaServicio(servicioId, montoCobrado);
+            if (venta is null)
             {
                 TempData["Error"] = "No se anotó la venta. Inténtalo otra vez. El precio puede ser hasta 99999.";
                 return RedirectToAction("Index");
             }
 
-            TempData["Exito"] = "¡Listo! Venta anotada";
+            TempData["Exito"] = $"¡Listo! Anotado: {venta.Nombre}, {venta.MontoCobrado.EnPesos()}";
             return RedirectToAction("Index");
         }
 
@@ -82,14 +82,14 @@ namespace BarberiaMVC.Controllers
                 return RedirectToAction("Index");
             }
 
-            var ventaRegistrada = await _venta.RegistrarVentaProducto(productoId, montoCobrado);
-            if (!ventaRegistrada)
+            var venta = await _venta.RegistrarVentaProducto(productoId, montoCobrado);
+            if (venta is null)
             {
                 TempData["Error"] = "No se anotó la venta. Inténtalo otra vez. El precio puede ser hasta 99999.";
                 return RedirectToAction("Index");
             }
 
-            TempData["Exito"] = "¡Listo! Venta anotada";
+            TempData["Exito"] = $"¡Listo! Anotado: {venta.Nombre}, {venta.MontoCobrado.EnPesos()}";
             return RedirectToAction("Index");
         }
 
