@@ -12,6 +12,8 @@ namespace BarberiaMVC.Data
         public DbSet<Producto> Productos { get; set; }
         public DbSet<Gasto> Gastos { get; set; }
         public DbSet<Servicio> Servicios { get; set; }
+        public DbSet<Cuenta> Cuentas { get; set; }
+        public DbSet<Consumo> Consumos { get; set; }
 
     }
 }
