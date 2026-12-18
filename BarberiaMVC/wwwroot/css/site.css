@@ -5,8 +5,8 @@
   --azul-oscuro: #184c9a;
   --rojo: #c8313a;
   --verde: #12805c;
-  --ambar: #ffc857;
-  --ambar-oscuro: #f2b13a;
+  --turquesa: #0b7d8c;
+  --turquesa-oscuro: #08626e;
   --borde: #e3e8f0;
   --radio: 20px;
   --sombra: 0 1px 2px rgba(16, 26, 46, .05), 0 8px 24px rgba(16, 26, 46, .07);
@@ -393,26 +393,42 @@
   text-align: left;
 }
 
-/* AMBAR: COMBINA CON EL AZUL PERO SE DISTINGUE, PARA QUE SE VEA QUE ES OTRO BOTON */
+/* «COBRE OTRO PRECIO»: UNA PASTILLA TURQUESA DENTRO DE LA TARJETA. EL TURQUESA ES PRIMO DEL AZUL:
+   COMBINA CON EL, PERO SE DISTINGUE Y SE VE QUE ES OTRO BOTON */
 .tarjeta .otro-monto {
-  padding: 15px;
-  background: var(--ambar);
-  color: var(--noche);
-  font-size: 1.2rem;
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 8px 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--turquesa);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: background-color .15s;
 }
 
 .tarjeta .otro-monto:hover {
-  background: var(--ambar-oscuro);
+  background: var(--turquesa-oscuro);
 }
 
+/* EN LA TARJETA BLANCA VA SUAVE, PARA QUE SEIS PRODUCTOS NO SE VEAN PESADOS. AL PASAR EL RATON SE LLENA */
 .tarjeta-producto .otro-monto {
-  padding: 12px;
+  background: #e1f3f4;
+  color: var(--turquesa-oscuro);
+  box-shadow: inset 0 0 0 1px #b3dfe2;
 }
 
-/* EL BORDE AMARILLO DEL TECLADO NO SE VERIA SOBRE EL AMBAR */
-.tarjeta .otro-monto:focus-visible {
-  outline-color: var(--noche);
+.tarjeta-producto .otro-monto:hover {
+  background: var(--turquesa);
+  color: #fff;
+}
+
+/* EN LA TARJETA AZUL, UN BORDE CLARO LA SEPARA DEL FONDO */
+.tarjeta-servicio .otro-monto {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
 }
 
 .tarjeta button:focus-visible,
