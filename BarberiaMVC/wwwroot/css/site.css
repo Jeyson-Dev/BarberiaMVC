@@ -22,15 +22,15 @@
 }
 
 .titulo {
-  margin: 0 0 18px;
-  font-size: 1.75rem;
+  margin: 0 0 14px;
+  font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: -.02em;
 }
 
 /* ---------- MENU ---------- */
 .barra {
-  padding: 12px 0;
+  padding: 8px 0;
   background: var(--noche);
 }
 
@@ -130,7 +130,7 @@
 }
 
 .total {
-  padding: 26px 28px;
+  padding: 22px 24px;
   border-radius: var(--radio);
   background: var(--noche);
   color: #cfd8e8;
@@ -221,9 +221,9 @@
 
 /* FRASE CORTA QUE DICE QUE HACER EN CADA PARTE */
 .ayuda {
-  margin: -10px 0 16px;
+  margin: -8px 0 14px;
   color: #4d5970;
-  font-size: 1.25rem;
+  font-size: 1.12rem;
 }
 
 .montos-ocultos .privado {
@@ -258,24 +258,27 @@
 /* ---------- VENDER ---------- */
 .cuadricula {
   display: grid;
-  gap: 20px;
-  margin-bottom: 28px;
+  gap: 14px;
+  margin-bottom: 24px;
 }
 
 /* CABEN TANTOS POR FILA COMO PERMITA EL ANCHO. SI HAY POCOS, SE ESTIRAN */
+/* clamp(MINIMO, IDEAL, MAXIMO): EL TAMAÑO CRECE CON EL ANCHO DE LA PANTALLA (vw) SIN PASARSE DE LOS LIMITES.
+   EN UNA LAPTOP PEQUEÑA CABEN 4 SERVICIOS POR FILA; EN UNA PANTALLA GRANDE, LOS BOTONES CRECEN */
 .servicios {
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(clamp(190px, 15vw, 280px), 1fr));
 }
 
 /* EL 30% HACE QUE NUNCA HAYA MAS DE 3 POR FILA: LOS 6 PRODUCTOS QUEDAN EN DOS FILAS PAREJAS */
 .productos {
-  grid-template-columns: repeat(auto-fit, minmax(max(220px, 30%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(max(200px, 30%), 1fr));
 }
 
 /* EN "MAS PRODUCTOS" CADA PRODUCTO ES UN CUADRADITO: LA FOTO ARRIBA, Y DEBAJO EL NOMBRE Y EL PRECIO */
+/* EN UNA LAPTOP CABEN 5 POR FILA Y LA TARJETA ENTERA, CON SU BOTON, SE VE SIN BAJAR */
 .catalogo,
 .categorias {
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(clamp(170px, 14vw, 250px), 1fr));
 }
 
 .tarjeta-producto .foto {
@@ -371,26 +374,32 @@
 
 /* LO MAS USADO DE LA APP: GRANDE PARA TOCARLO SIN APUNTAR */
 .boton-servicio {
-  min-height: 220px;
-  padding: 24px 16px;
+  min-height: clamp(112px, 9vw, 170px);
+  padding: 14px 10px 10px;
   color: #fff;
-  font-size: 2rem;
+  font-size: clamp(1.35rem, .9rem + .55vw, 1.8rem);
 }
 
 .boton-servicio b {
   display: block;
-  font-size: 2.9rem;
+  margin-bottom: 2px;
+  font-size: clamp(1.7rem, 1rem + .9vw, 2.5rem);
   line-height: 1.1;
-  letter-spacing: -.03em;
+  letter-spacing: -.02em;
 }
 
 .tarjeta-producto .cobrar {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 18px;
-  font-size: 1.25rem;
+  gap: 14px;
+  padding: clamp(12px, 1vw, 18px) 14px;
+  font-size: clamp(1.2rem, 1rem + .25vw, 1.4rem);
   text-align: left;
+}
+
+.tarjeta-producto .foto-chica {
+  width: clamp(58px, 4.5vw, 76px);
+  height: clamp(58px, 4.5vw, 76px);
 }
 
 /* «COBRE OTRO PRECIO»: UNA PASTILLA TURQUESA DENTRO DE LA TARJETA. EL TURQUESA ES PRIMO DEL AZUL:
@@ -401,11 +410,11 @@
   justify-content: center;
   gap: 8px;
   margin: 0 8px 8px;
-  padding: 9px 10px;
+  padding: clamp(9px, .7vw, 13px) 10px;
   border-radius: 10px;
   background: var(--turquesa);
   color: #fff;
-  font-size: 1.1rem;
+  font-size: clamp(1.1rem, .95rem + .2vw, 1.3rem);
   font-weight: 600;
   transition: background-color .15s;
 }
