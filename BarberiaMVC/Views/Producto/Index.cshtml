@@ -1,4 +1,4 @@
-@model List<Producto>
+﻿@model List<Producto>
 @{
     ViewData["Title"] = "Precios de productos";
 }
@@ -52,6 +52,7 @@ else
                         {
                             <span class="etiqueta-vender ms-2">Sale en Vender</span>
                         }
+                        <small class="d-block text-muted fw-normal">@(item.Categoria ?? "Sin categoría")</small>
                     </td>
                     <td class="d-none d-md-table-cell text-break text-muted fs-5">@item.Descripcion</td>
                     <td class="text-end fw-bold text-nowrap">@item.Monto.EnPesos()</td>
