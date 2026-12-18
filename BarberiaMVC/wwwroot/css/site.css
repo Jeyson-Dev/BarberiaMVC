@@ -270,12 +270,12 @@
   grid-template-columns: repeat(auto-fit, minmax(max(220px, 30%), 1fr));
 }
 
+/* EN "MAS PRODUCTOS" CADA PRODUCTO ES UN CUADRADITO: LA FOTO ARRIBA, Y DEBAJO EL NOMBRE Y EL PRECIO */
 .catalogo,
 .categorias {
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
 }
 
-/* EN EL CATALOGO LA FOTO VA ARRIBA Y GRANDE */
 .tarjeta-producto .foto {
   font-size: 1.6rem;
   font-weight: 700;
@@ -284,21 +284,24 @@
 .catalogo .tarjeta-producto .cobrar {
   flex-direction: column;
   align-items: stretch;
-}
-
-.catalogo .tarjeta-producto .foto {
-  width: 100%;
-  height: 150px;
-  font-size: 3.5rem;
+  gap: 12px;
+  padding: 14px 14px 16px;
+  text-align: center;
 }
 
 /* aspect-ratio: 1 HACE LA FOTO CUADRADA: TAN ALTA COMO ANCHA */
+.catalogo .tarjeta-producto .foto,
 .tarjeta-categoria .foto {
   width: 100%;
   height: auto;
   aspect-ratio: 1;
   font-size: 4.5rem;
   font-weight: 700;
+}
+
+.catalogo .tarjeta-producto b {
+  font-size: 1.35rem;
+  line-height: 1.2;
 }
 
 /* LAS CATEGORIAS: UNA FOTO DE UNO DE SUS PRODUCTOS, EL NOMBRE Y CUANTOS HAY */
