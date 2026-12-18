@@ -1,4 +1,4 @@
-@using System.Globalization
+﻿@using System.Globalization
 @model ResumenVentasViewModel
 @{
     ViewData["Title"] = "Vender";
@@ -38,7 +38,7 @@
 
         <h2 class="titulo">Productos</h2>
         <p class="ayuda">Toca el producto que vendiste.</p>
-        @if (Model.Productos.Count == 0 && Model.OtrosProductos.Count == 0)
+        @if (Model.Productos.Count == 0 && Model.MasProductos.Count == 0)
         {
             <p class="text-muted fs-4">Todavía no hay productos. Agrega el primero en <a asp-controller="Producto" asp-action="Index">Precios</a>.</p>
         }
@@ -48,7 +48,7 @@
                 <partial name="_TarjetaProducto" model="producto" />
             }
         </div>
-        @if (Model.OtrosProductos.Count > 0)
+        @if (Model.MasProductos.Count > 0)
         {
             <button type="button" class="btn btn-outline-primary btn-lg w-100 py-3 fw-semibold"
                     data-bs-toggle="modal" data-bs-target="#ventanaProductos">Más productos</button>
@@ -140,7 +140,7 @@
     </div>
 </div>
 
-@* CATALOGO CON LOS PRODUCTOS QUE NO CABEN EN LA PANTALLA PRINCIPAL. USA LA MISMA TARJETA, CON LA FOTO GRANDE *@
+@* CATALOGO CON LOS PRODUCTOS QUE NO CABEN EN LA PANTALLA PRINCIPAL, POR CATEGORIAS. USA LA MISMA TARJETA, CON LA FOTO GRANDE *@
 <div class="modal fade" id="ventanaProductos" tabindex="-1" aria-labelledby="tituloProductos" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
@@ -149,13 +149,8 @@
                 <button type="button" class="btn btn-outline-primary btn-lg ms-auto" data-bs-dismiss="modal">Cerrar</button>
             </div>
             <div class="modal-body p-4">
-                <p class="ayuda mt-0">Toca el producto que vendiste.</p>
-                <div class="cuadricula catalogo mb-0">
-                    @foreach (var producto in Model.OtrosProductos)
-                    {
-                        <partial name="_TarjetaProducto" model="producto" />
-                    }
-                </div>
+                <partial name="_CatalogoProductos" model="Model.MasProductos"
+                         view-data='new ViewDataDictionary(ViewData) { ["Tarjeta"] = "_TarjetaProducto", ["Ayuda"] = "Toca el producto que vendiste." }' />
             </div>
         </div>
     </div>

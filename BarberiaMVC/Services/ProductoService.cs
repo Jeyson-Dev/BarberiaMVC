@@ -1,5 +1,6 @@
 ﻿using BarberiaMVC.Data;
 using BarberiaMVC.Models;
+using BarberiaMVC.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace BarberiaMVC.Services
@@ -8,6 +9,9 @@ namespace BarberiaMVC.Services
     {
         // CUANTOS PRODUCTOS CABEN EN LA PANTALLA VENDER. PARA CAMBIARLO, SOLO SE TOCA ESTE NUMERO
         public const int MaximoEnPantalla = 6;
+
+        // NUEVO: DONDE VAN LOS PRODUCTOS QUE NO TIENEN CATEGORIA
+        public const string SinCategoria = "Otros";
 
         private readonly BarberiaContext _context;
 
@@ -76,6 +80,21 @@ namespace BarberiaMVC.Services
                 .Distinct()
                 .OrderBy(c => c)
                 .ToListAsync();
+        }
+
+        // NUEVO: JUNTA LOS PRODUCTOS POR CATEGORIA, EN ORDEN ALFABETICO Y CON "OTROS" AL FINAL
+        public static List<CategoriaProductos> AgruparPorCategoria(IEnumerable<Producto> productos)
+        {
+            return productos
+                .GroupBy(p => p.Categoria ?? SinCategoria)
+                .OrderBy(g => g.Key == SinCategoria)
+                .ThenBy(g => g.Key)
+                .Select(g => new CategoriaProductos
+                {
+                    Nombre = g.Key,
+                    Productos = g.OrderBy(p => p.Nombre).ToList()
+                })
+                .ToList();
         }
 
         // NUEVO: "  bebidas " Y "Bebidas" DEBEN SER LA MISMA CATEGORIA, SI NO SALDRIAN DOS VECES.

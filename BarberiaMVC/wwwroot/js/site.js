@@ -81,3 +81,27 @@ botonOjo.addEventListener('click', () => {
 });
 
 actualizarOjo();
+
+// NUEVO: "MAS PRODUCTOS" MUESTRA PRIMERO LAS CATEGORIAS. AL TOCAR UNA SE VEN SOLO SUS PRODUCTOS.
+// data-ver-categoria DICE QUE PASO MOSTRAR: EL NUMERO DE LA CATEGORIA, O "categorias" PARA VOLVER
+const mostrarPaso = (ventana, paso) => {
+    ventana.querySelectorAll('.catalogo-paso').forEach((p) => { p.hidden = p.dataset.paso !== paso; });
+    ventana.querySelector('.modal-body').scrollTop = 0;
+};
+
+document.addEventListener('click', (evento) => {
+    const boton = evento.target.closest('[data-ver-categoria]');
+    if (!boton) return;
+
+    mostrarPaso(boton.closest('.modal'), boton.dataset.verCategoria);
+    // LOS PRODUCTOS APARECEN DONDE ESTABA LA CATEGORIA: EL SEGUNDO CLIC DE UN DOBLE CLIC NO DEBE VENDER UNO
+    abierta = performance.now();
+});
+
+// CADA VEZ QUE SE ABRE LA VENTANITA EMPIEZA EN LAS CATEGORIAS (SI SOLO HAY UNA, YA ESTA ABIERTA)
+document.getElementById('ventanaProductos')?.addEventListener('show.bs.modal', (evento) => {
+    const ventana = evento.target;
+    if (ventana.querySelectorAll('[data-paso="categorias"] [data-ver-categoria]').length > 1) {
+        mostrarPaso(ventana, 'categorias');
+    }
+});

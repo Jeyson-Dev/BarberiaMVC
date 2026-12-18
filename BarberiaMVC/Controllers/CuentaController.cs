@@ -1,4 +1,4 @@
-using BarberiaMVC.Models;
+﻿using BarberiaMVC.Models;
 using BarberiaMVC.Services;
 using BarberiaMVC.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -38,7 +38,7 @@ namespace BarberiaMVC.Controllers
                 Cuenta = cuenta,
                 Servicios = await _servicio.ListarServicios(),
                 Productos = principales,
-                OtrosProductos = productos.Except(principales).ToList()
+                MasProductos = ProductoService.AgruparPorCategoria(productos.Except(principales))
             });
         }
 
