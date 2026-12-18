@@ -56,6 +56,7 @@ namespace BarberiaMVC
 
             var carpeta = CarpetaDatos.Crear(builder.Configuration, builder.Environment.IsDevelopment());
             builder.Services.AddSingleton(carpeta);
+            builder.Services.AddSingleton<Activacion>(); // SE REVISA UNA SOLA VEZ, AL ABRIR
 
             // SQLITE GUARDA TODO EN UN SOLO ARCHIVO. NO HAY QUE INSTALAR SQL SERVER
             builder.Services.AddDbContext<BarberiaContext>(options =>
