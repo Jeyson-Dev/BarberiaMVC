@@ -19,6 +19,17 @@ El resultado es un solo archivo: `publish/MiBarberia.exe`.
 
 La primera vez empieza vacío.
 
+## Activar en cada laptop
+
+La primera vez, la app muestra un código de esa laptop (por ejemplo `SYSCL-CDGTX`) y pide una clave. Se pide una sola vez.
+
+1. Abre `GeneradorClaves.exe` (en la carpeta `GeneradorClaves\Generador`, fuera de este repositorio).
+2. Escribe el código y presiona Enter. La clave queda copiada.
+3. Pégala en la laptop, o mándala por WhatsApp para que la peguen.
+
+Si el `.exe` se copia a otra laptop, allí sale otro código y la clave vieja no sirve.
+Al programar (Debug) no se pide; el `.exe` publicado siempre la pide.
+
 ## Llevar una versión nueva
 
 1. Guarda una copia de seguridad desde **Resumen > Guardar copia**.
