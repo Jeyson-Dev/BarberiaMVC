@@ -1,4 +1,4 @@
-@model Producto?
+﻿@model Producto?
 
 @* CAMPOS QUE COMPARTEN CREAR Y EDITAR. EN CREAR EL MODELO LLEGA VACIO *@
 <div class="row g-4">
@@ -33,6 +33,20 @@
             </div>
             @* NUEVO: VA FUERA DEL input-group PARA QUE EL ERROR SALGA DEBAJO Y NO AL LADO *@
             <span asp-validation-for="Monto" class="text-danger fs-5"></span>
+        </div>
+
+        <div class="mb-4">
+            <label for="Categoria" class="form-label fs-4 fw-bold">Categoría <span class="fw-normal text-muted">(si quieres)</span></label>
+            <p class="ayuda mb-2 mt-0 fs-5">Ejemplo: Bebidas, Cabello, Barba. En «Más productos» salen juntos los de la misma categoría.</p>
+            @* NUEVO: list="categorias" HACE QUE AL ESCRIBIR SE SUGIERAN LAS CATEGORIAS QUE YA EXISTEN *@
+            <input asp-for="Categoria" class="form-control form-control-lg" list="categorias" autocomplete="off" />
+            <datalist id="categorias">
+                @foreach (var categoria in ViewData["Categorias"] as List<string> ?? new List<string>())
+                {
+                    <option value="@categoria"></option>
+                }
+            </datalist>
+            <span asp-validation-for="Categoria" class="text-danger fs-5"></span>
         </div>
 
         <div class="mb-4">
