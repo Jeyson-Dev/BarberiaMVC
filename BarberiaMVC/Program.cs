@@ -104,6 +104,21 @@ namespace BarberiaMVC
                 RequestPath = "/img/productos"
             });
 
+            // MIENTRAS NO ESTE ACTIVADA, CUALQUIER PANTALLA LLEVA A "ACTIVAR". VA DESPUES DE LOS ARCHIVOS
+            // (CSS, LOGO) PARA QUE ESA PANTALLA SE VEA BIEN
+            var activacion = app.Services.GetRequiredService<Activacion>();
+            app.Use(async (contexto, siguiente) =>
+            {
+                var ruta = contexto.Request.Path;
+                if (activacion.Activa || ruta.StartsWithSegments("/Activacion") || ruta.StartsWithSegments("/Home/Error"))
+                {
+                    await siguiente();
+                    return;
+                }
+
+                contexto.Response.Redirect("/Activacion");
+            });
+
             app.UseRouting();
 
             app.UseAuthorization();
