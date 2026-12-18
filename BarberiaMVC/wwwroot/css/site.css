@@ -5,6 +5,8 @@
   --azul-oscuro: #184c9a;
   --rojo: #c8313a;
   --verde: #12805c;
+  --turquesa: #0b7d8c;
+  --turquesa-oscuro: #08626e;
   --borde: #e3e8f0;
   --radio: 20px;
   --sombra: 0 1px 2px rgba(16, 26, 46, .05), 0 8px 24px rgba(16, 26, 46, .07);
@@ -20,15 +22,15 @@
 }
 
 .titulo {
-  margin: 0 0 18px;
-  font-size: 1.75rem;
+  margin: 0 0 14px;
+  font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: -.02em;
 }
 
 /* ---------- MENU ---------- */
 .barra {
-  padding: 12px 0;
+  padding: 8px 0;
   background: var(--noche);
 }
 
@@ -128,7 +130,7 @@
 }
 
 .total {
-  padding: 26px 28px;
+  padding: 22px 24px;
   border-radius: var(--radio);
   background: var(--noche);
   color: #cfd8e8;
@@ -219,9 +221,9 @@
 
 /* FRASE CORTA QUE DICE QUE HACER EN CADA PARTE */
 .ayuda {
-  margin: -10px 0 16px;
+  margin: -8px 0 14px;
   color: #4d5970;
-  font-size: 1.25rem;
+  font-size: 1.12rem;
 }
 
 .montos-ocultos .privado {
@@ -256,25 +258,29 @@
 /* ---------- VENDER ---------- */
 .cuadricula {
   display: grid;
-  gap: 20px;
-  margin-bottom: 28px;
+  gap: 14px;
+  margin-bottom: 24px;
 }
 
 /* CABEN TANTOS POR FILA COMO PERMITA EL ANCHO. SI HAY POCOS, SE ESTIRAN */
+/* clamp(MINIMO, IDEAL, MAXIMO): EL TAMAÑO CRECE CON EL ANCHO DE LA PANTALLA (vw) SIN PASARSE DE LOS LIMITES.
+   EN UNA LAPTOP PEQUEÑA CABEN 4 SERVICIOS POR FILA; EN UNA PANTALLA GRANDE, LOS BOTONES CRECEN */
 .servicios {
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(clamp(190px, 15vw, 280px), 1fr));
 }
 
 /* EL 30% HACE QUE NUNCA HAYA MAS DE 3 POR FILA: LOS 6 PRODUCTOS QUEDAN EN DOS FILAS PAREJAS */
 .productos {
-  grid-template-columns: repeat(auto-fit, minmax(max(220px, 30%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(max(200px, 30%), 1fr));
 }
 
-.catalogo {
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+/* EN "MAS PRODUCTOS" CADA PRODUCTO ES UN CUADRADITO: LA FOTO ARRIBA, Y DEBAJO EL NOMBRE Y EL PRECIO */
+/* EN UNA LAPTOP CABEN 5 POR FILA Y LA TARJETA ENTERA, CON SU BOTON, SE VE SIN BAJAR */
+.catalogo,
+.categorias {
+  grid-template-columns: repeat(auto-fill, minmax(clamp(170px, 14vw, 250px), 1fr));
 }
 
-/* EN EL CATALOGO LA FOTO VA ARRIBA Y GRANDE */
 .tarjeta-producto .foto {
   font-size: 1.6rem;
   font-weight: 700;
@@ -283,12 +289,49 @@
 .catalogo .tarjeta-producto .cobrar {
   flex-direction: column;
   align-items: stretch;
+  gap: 12px;
+  padding: 14px 14px 16px;
+  text-align: center;
 }
 
-.catalogo .tarjeta-producto .foto {
+/* aspect-ratio: 1 HACE LA FOTO CUADRADA: TAN ALTA COMO ANCHA */
+.catalogo .tarjeta-producto .foto,
+.tarjeta-categoria .foto {
   width: 100%;
-  height: 150px;
-  font-size: 3.5rem;
+  height: auto;
+  aspect-ratio: 1;
+  font-size: 4.5rem;
+  font-weight: 700;
+}
+
+.catalogo .tarjeta-producto b {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+/* LAS CATEGORIAS: UNA FOTO DE UNO DE SUS PRODUCTOS, EL NOMBRE Y CUANTOS HAY */
+.tarjeta-categoria {
+  gap: 6px;
+  padding: 14px 14px 18px;
+  border: 1px solid var(--borde);
+  background: #fff;
+  color: inherit;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.tarjeta-categoria .foto {
+  margin-bottom: 8px;
+}
+
+.tarjeta-categoria b {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+.tarjeta-categoria span:last-child {
+  color: #4d5970;
 }
 
 .tarjeta {
@@ -331,51 +374,74 @@
 
 /* LO MAS USADO DE LA APP: GRANDE PARA TOCARLO SIN APUNTAR */
 .boton-servicio {
-  min-height: 220px;
-  padding: 24px 16px;
+  min-height: clamp(112px, 9vw, 170px);
+  padding: 14px 10px 10px;
   color: #fff;
-  font-size: 2rem;
+  font-size: clamp(1.35rem, .9rem + .55vw, 1.8rem);
 }
 
 .boton-servicio b {
   display: block;
-  font-size: 2.9rem;
+  margin-bottom: 2px;
+  font-size: clamp(1.7rem, 1rem + .9vw, 2.5rem);
   line-height: 1.1;
-  letter-spacing: -.03em;
+  letter-spacing: -.02em;
 }
 
 .tarjeta-producto .cobrar {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 18px;
-  font-size: 1.25rem;
+  gap: 14px;
+  padding: clamp(12px, 1vw, 18px) 14px;
+  font-size: clamp(1.2rem, 1rem + .25vw, 1.4rem);
   text-align: left;
 }
 
-.otro-monto {
-  padding: 15px;
-  background: rgba(16, 26, 46, .22);
+.tarjeta-producto .foto-chica {
+  width: clamp(58px, 4.5vw, 76px);
+  height: clamp(58px, 4.5vw, 76px);
+}
+
+/* «COBRE OTRO PRECIO»: UNA PASTILLA TURQUESA DENTRO DE LA TARJETA. EL TURQUESA ES PRIMO DEL AZUL:
+   COMBINA CON EL, PERO SE DISTINGUE Y SE VE QUE ES OTRO BOTON */
+.tarjeta .otro-monto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 8px 8px;
+  padding: clamp(9px, .7vw, 13px) 10px;
+  border-radius: 10px;
+  background: var(--turquesa);
   color: #fff;
-  font-size: 1.2rem;
+  font-size: clamp(1.1rem, .95rem + .2vw, 1.3rem);
   font-weight: 600;
+  transition: background-color .15s;
 }
 
-.otro-monto:hover {
-  background: rgba(16, 26, 46, .38);
+.tarjeta .otro-monto:hover {
+  background: var(--turquesa-oscuro);
 }
 
+/* EN LA TARJETA BLANCA VA SUAVE, PARA QUE SEIS PRODUCTOS NO SE VEAN PESADOS. AL PASAR EL RATON SE LLENA */
 .tarjeta-producto .otro-monto {
-  padding: 11px;
-  background: #f3f5f9;
-  color: var(--azul-oscuro);
+  background: #e1f3f4;
+  color: var(--turquesa-oscuro);
+  box-shadow: inset 0 0 0 1px #b3dfe2;
 }
 
 .tarjeta-producto .otro-monto:hover {
-  background: #e6effc;
+  background: var(--turquesa);
+  color: #fff;
+}
+
+/* EN LA TARJETA AZUL, UN BORDE CLARO LA SEPARA DEL FONDO */
+.tarjeta-servicio .otro-monto {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
 }
 
 .tarjeta button:focus-visible,
+.tarjeta-categoria:focus-visible,
 .barra a:focus-visible,
 .barra button:focus-visible {
   outline: 4px solid #ffc857;

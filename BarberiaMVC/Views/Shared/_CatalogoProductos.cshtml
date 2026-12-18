@@ -1,0 +1,50 @@
+@using System.Globalization
+@model List<CategoriaProductos>
+@{
+    // LA TARJETA QUE SE USA PARA CADA PRODUCTO: _TarjetaProducto EN VENDER, _ProductoCuenta EN LA CUENTA
+    var tarjeta = (string)ViewData["Tarjeta"]!;
+    // CON UNA SOLA CATEGORIA NO HACE FALTA ELEGIR: SE VEN SUS PRODUCTOS DIRECTAMENTE
+    var unaSola = Model.Count == 1;
+}
+@* CONTENIDO DE LA VENTANITA "MAS PRODUCTOS": PRIMERO LAS CATEGORIAS Y, AL TOCAR UNA, SUS PRODUCTOS.
+   wwwroot/js/site.js CAMBIA DE UNA VISTA A OTRA *@
+<div class="catalogo-paso" data-paso="categorias" hidden="@unaSola">
+    <p class="ayuda mt-0">Toca el tipo de producto.</p>
+    <div class="cuadricula categorias mb-0">
+        @for (var i = 0; i < Model.Count; i++)
+        {
+            var categoria = Model[i];
+            var conFoto = categoria.Productos.FirstOrDefault(p => !string.IsNullOrEmpty(p.Imagen));
+            <button type="button" class="tarjeta tarjeta-categoria" data-ver-categoria="@i">
+                @if (conFoto is null)
+                {
+                    <span class="foto" aria-hidden="true">@StringInfo.GetNextTextElement(categoria.Nombre).ToUpper()</span>
+                }
+                else
+                {
+                    <img src="~/img/productos/@conFoto.Imagen" class="foto" alt="" />
+                }
+                <b class="text-break">@categoria.Nombre</b>
+                <span>@categoria.Productos.Count @(categoria.Productos.Count == 1 ? "producto" : "productos")</span>
+            </button>
+        }
+    </div>
+</div>
+
+@for (var i = 0; i < Model.Count; i++)
+{
+    <div class="catalogo-paso" data-paso="@i" hidden="@(!unaSola)">
+        @if (!unaSola)
+        {
+            <button type="button" class="btn btn-outline-primary btn-lg mb-3" data-ver-categoria="categorias">← Ver todas las categorías</button>
+        }
+        <h3 class="titulo">@Model[i].Nombre</h3>
+        <p class="ayuda">@ViewData["Ayuda"]</p>
+        <div class="cuadricula catalogo mb-0">
+            @foreach (var producto in Model[i].Productos)
+            {
+                <partial name="@tarjeta" model="producto" />
+            }
+        </div>
+    </div>
+}

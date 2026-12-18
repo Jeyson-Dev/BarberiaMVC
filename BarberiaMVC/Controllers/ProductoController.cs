@@ -21,8 +21,9 @@ namespace BarberiaMVC.Controllers
             return View(productos);
         }
 
-        public IActionResult Crear()
+        public async Task<IActionResult> Crear()
         {
+            await CargarCategorias();
             return View();
         }
 
@@ -38,7 +39,10 @@ namespace BarberiaMVC.Controllers
 
             await ValidarReglas(producto, foto);
             if (!ModelState.IsValid)
+            {
+                await CargarCategorias();
                 return View(producto);
+            }
 
             if (foto != null)
                 producto.Imagen = await _fotoService.Guardar(foto);
@@ -54,6 +58,7 @@ namespace BarberiaMVC.Controllers
             if (producto == null)
                 return NotFound();
 
+            await CargarCategorias();
             return View(producto);
         }
 
@@ -71,7 +76,10 @@ namespace BarberiaMVC.Controllers
 
             await ValidarReglas(producto, foto);
             if (!ModelState.IsValid)
+            {
+                await CargarCategorias();
                 return View(producto);
+            }
 
             if (foto != null)
                 producto.Imagen = await _fotoService.Guardar(foto);
@@ -102,6 +110,12 @@ namespace BarberiaMVC.Controllers
 
             TempData["Exito"] = "Listo, se eliminó el producto";
             return RedirectToAction(nameof(Index));
+        }
+
+        // NUEVO: LAS CATEGORIAS QUE YA EXISTEN, PARA QUE EL FORMULARIO LAS SUGIERA AL ESCRIBIR
+        private async Task CargarCategorias()
+        {
+            ViewData["Categorias"] = await _productoService.ListarCategorias();
         }
 
         // NUEVO: REGLAS QUE NO SE PUEDEN ESCRIBIR COMO [Required] EN EL MODELO.

@@ -1,4 +1,4 @@
-@model DetalleCuentaViewModel
+﻿@model DetalleCuentaViewModel
 @{
     var cuenta = Model.Cuenta;
     ViewData["Title"] = "Cuenta de " + cuenta.Cliente;
@@ -13,7 +13,7 @@
 <div class="row g-4 g-xl-5">
     <section class="col-lg-7">
         <h2 class="titulo">Productos</h2>
-        @if (Model.Productos.Count == 0 && Model.OtrosProductos.Count == 0)
+        @if (Model.Productos.Count == 0 && Model.MasProductos.Count == 0)
         {
             <p class="text-muted fs-4">Todavía no hay productos. Agrega el primero en <a asp-controller="Producto" asp-action="Index">Precios</a>.</p>
         }
@@ -27,7 +27,7 @@
                 <partial name="_ProductoCuenta" model="producto" />
             }
         </div>
-        @if (Model.OtrosProductos.Count > 0)
+        @if (Model.MasProductos.Count > 0)
         {
             <button type="button" class="btn btn-outline-primary btn-lg w-100 py-3 mb-4 fw-semibold"
                     data-bs-toggle="modal" data-bs-target="#ventanaProductos">Más productos</button>
@@ -127,13 +127,8 @@
                 <button type="button" class="btn btn-outline-primary btn-lg ms-auto" data-bs-dismiss="modal">Cerrar</button>
             </div>
             <div class="modal-body p-4">
-                <p class="ayuda mt-0">Toca lo que pidió.</p>
-                <div class="cuadricula catalogo mb-0">
-                    @foreach (var producto in Model.OtrosProductos)
-                    {
-                        <partial name="_ProductoCuenta" model="producto" />
-                    }
-                </div>
+                <partial name="_CatalogoProductos" model="Model.MasProductos"
+                         view-data='new ViewDataDictionary(ViewData) { ["Tarjeta"] = "_ProductoCuenta", ["Ayuda"] = "Toca lo que pidió." }' />
             </div>
         </div>
     </div>

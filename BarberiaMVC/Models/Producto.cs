@@ -20,5 +20,9 @@ namespace BarberiaMVC.Models
         [RegularExpression(@"^\d+$", ErrorMessage = "Escribe solo números, sin puntos ni comas")]
         public decimal Monto { get; set; }
         public bool EnPantallaPrincipal { get; set; }
+
+        // NUEVO: AGRUPA LOS PRODUCTOS EN "MAS PRODUCTOS" (BEBIDAS, CABELLO...). SIN CATEGORIA SALE EN "OTROS"
+        [MaxLength(60, ErrorMessage = "La categoría es muy larga. Escribe una más corta")]
+        public string? Categoria { get; set; }
     }
 }
