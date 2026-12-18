@@ -5,6 +5,8 @@
   --azul-oscuro: #184c9a;
   --rojo: #c8313a;
   --verde: #12805c;
+  --ambar: #ffc857;
+  --ambar-oscuro: #f2b13a;
   --borde: #e3e8f0;
   --radio: 20px;
   --sombra: 0 1px 2px rgba(16, 26, 46, .05), 0 8px 24px rgba(16, 26, 46, .07);
@@ -391,26 +393,26 @@
   text-align: left;
 }
 
-.otro-monto {
+/* AMBAR: COMBINA CON EL AZUL PERO SE DISTINGUE, PARA QUE SE VEA QUE ES OTRO BOTON */
+.tarjeta .otro-monto {
   padding: 15px;
-  background: rgba(16, 26, 46, .22);
-  color: #fff;
+  background: var(--ambar);
+  color: var(--noche);
   font-size: 1.2rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.otro-monto:hover {
-  background: rgba(16, 26, 46, .38);
+.tarjeta .otro-monto:hover {
+  background: var(--ambar-oscuro);
 }
 
 .tarjeta-producto .otro-monto {
-  padding: 11px;
-  background: #f3f5f9;
-  color: var(--azul-oscuro);
+  padding: 12px;
 }
 
-.tarjeta-producto .otro-monto:hover {
-  background: #e6effc;
+/* EL BORDE AMARILLO DEL TECLADO NO SE VERIA SOBRE EL AMBAR */
+.tarjeta .otro-monto:focus-visible {
+  outline-color: var(--noche);
 }
 
 .tarjeta button:focus-visible,
